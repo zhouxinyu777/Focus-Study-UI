@@ -182,3 +182,7 @@ Build artifacts:
 Version **0.1.0** is a focused first release: tokens, 13 React primitives, CSS primitives,
 signature study patterns, a showcase and a portable skill. The package is intentionally
 private and unlicensed until the owner chooses publishing terms.
+
+## Personal-use declaration
+
+This project was created solely for personal self-learning and non-commercial educational use. **It is not intended for commercial use, sale, advertising, or monetization**, and no commercial purpose is intended.
