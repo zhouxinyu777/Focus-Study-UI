@@ -1,0 +1,173 @@
+/* Focus Study UI — semantic tokens. Dark is the default; light is an opt-in palette. */
+:root {
+  color-scheme: dark;
+
+  /* Typography */
+  --fs-font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+    'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --fs-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+  --fs-font-size-xs: 0.6875rem;
+  --fs-font-size-sm: 0.8125rem;
+  --fs-font-size-base: 0.90625rem;
+  --fs-font-size-md: 1rem;
+  --fs-font-size-lg: 1.25rem;
+  --fs-font-size-xl: 1.5rem;
+  --fs-font-size-display: clamp(2.375rem, 5vw, 4rem);
+  --fs-leading-tight: 1.05;
+  --fs-leading-snug: 1.25;
+  --fs-leading-normal: 1.55;
+  --fs-weight-regular: 400;
+  --fs-weight-medium: 500;
+  --fs-weight-semibold: 600;
+  --fs-weight-bold: 700;
+
+  /* Spacing */
+  --fs-space-1: 4px;
+  --fs-space-2: 8px;
+  --fs-space-3: 12px;
+  --fs-space-4: 16px;
+  --fs-space-5: 20px;
+  --fs-space-6: 24px;
+  --fs-space-7: 28px;
+  --fs-space-8: 32px;
+  --fs-space-10: 40px;
+  --fs-space-12: 48px;
+  --fs-space-16: 64px;
+
+  /* Radii */
+  --fs-radius-xs: 6px;
+  --fs-radius-sm: 8px;
+  --fs-radius-md: 10px;
+  --fs-radius-lg: 14px;
+  --fs-radius-xl: 18px;
+  --fs-radius-2xl: 20px;
+  --fs-radius-pill: 999px;
+
+  /* Layout and motion */
+  --fs-content-max: 1360px;
+  --fs-breakpoint-md: 920px;
+  --fs-breakpoint-sm: 560px;
+  --fs-duration-fast: 160ms;
+  --fs-duration-medium: 220ms;
+  --fs-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fs-focus-ring: 0 0 0 3px rgba(129, 140, 248, 0.45);
+  --fs-z-topbar: 20;
+  --fs-z-menu: 60;
+  --fs-z-dialog: 100;
+
+  /* Theme: dark */
+  --fs-bg: #111827;
+  --fs-bg-deep: #0c1322;
+  --fs-panel: #1f2937;
+  --fs-panel-soft: #182132;
+  --fs-panel-raised: #232e42;
+  --fs-line: rgba(148, 163, 184, 0.12);
+  --fs-line-strong: rgba(148, 163, 184, 0.2);
+  --fs-line-indigo: rgba(129, 140, 248, 0.3);
+  --fs-text: #e5e7eb;
+  --fs-text-strong: #f9fafb;
+  --fs-muted: #9ca3af;
+  --fs-dim: #6b7280;
+  --fs-accent: #6366f1;
+  --fs-accent-2: #818cf8;
+  --fs-accent-3: #a5b4fc;
+  --fs-accent-4: #c7d2fe;
+  --fs-accent-deep: #312e81;
+  --fs-on-accent: #ffffff;
+  --fs-success: #34d399;
+  --fs-danger: #fb7185;
+  --fs-warning: #fbbf24;
+  --fs-success-soft: rgba(52, 211, 153, 0.12);
+  --fs-success-line: rgba(52, 211, 153, 0.28);
+  --fs-danger-soft: rgba(251, 113, 133, 0.12);
+  --fs-danger-line: rgba(251, 113, 133, 0.3);
+  --fs-warning-soft: rgba(251, 191, 36, 0.12);
+  --fs-warning-line: rgba(251, 191, 36, 0.3);
+  --fs-info-soft: rgba(99, 102, 241, 0.14);
+  --fs-info-line: rgba(129, 140, 248, 0.3);
+
+  /* Surfaces, controls and effects */
+  --fs-body-bg: radial-gradient(900px 420px at 50% -8%, rgba(99, 102, 241, 0.18), transparent 68%),
+    radial-gradient(760px 420px at 102% 65%, rgba(56, 189, 248, 0.06), transparent 70%),
+    radial-gradient(560px 380px at 0% 80%, rgba(129, 140, 248, 0.06), transparent 70%), var(--fs-bg);
+  --fs-card-bg: linear-gradient(180deg, rgba(31, 41, 55, 0.92), rgba(24, 33, 49, 0.92));
+  --fs-card-bg-soft: linear-gradient(180deg, rgba(31, 41, 55, 0.88), rgba(24, 33, 49, 0.9));
+  --fs-toolbar-bg: rgba(31, 41, 55, 0.8);
+  --fs-toolbar-line: rgba(148, 163, 184, 0.1);
+  --fs-control-bg: rgba(31, 41, 55, 0.68);
+  --fs-control-bg-hover: rgba(35, 46, 66, 0.92);
+  --fs-button-muted-bg: #374151;
+  --fs-button-muted-bg-hover: #424d61;
+  --fs-button-muted-text: rgba(255, 255, 255, 0.8);
+  --fs-ghost-bg: rgba(31, 41, 55, 0.6);
+  --fs-ghost-hover: rgba(99, 102, 241, 0.12);
+  --fs-track-bg: rgba(148, 163, 184, 0.14);
+  --fs-accent-gradient: linear-gradient(135deg, #6e70f6, #5b5ee8);
+  --fs-brand-gradient: linear-gradient(90deg, #7b84ff 0%, #a5b4fc 100%);
+  --fs-backdrop: rgba(5, 8, 18, 0.62);
+  --fs-shadow-card: 0 20px 44px -28px rgba(0, 0, 0, 0.8);
+  --fs-shadow-float: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+  --fs-shadow-toolbar: 0 16px 36px -20px rgba(0, 0, 0, 0.7);
+  --fs-shadow-glow: 0 12px 28px -10px rgba(99, 102, 241, 0.85);
+  --fs-shadow-glow-hover: 0 16px 34px -10px rgba(99, 102, 241, 0.95);
+}
+
+:root[data-theme='light'],
+[data-fs-theme='light'] {
+  color-scheme: light;
+
+  --fs-bg: #faf9ff;
+  --fs-bg-deep: #f4f3ff;
+  --fs-panel: #ffffff;
+  --fs-panel-soft: #f7f6ff;
+  --fs-panel-raised: #ffffff;
+  --fs-line: rgba(55, 65, 81, 0.13);
+  --fs-line-strong: rgba(55, 65, 81, 0.2);
+  --fs-line-indigo: rgba(99, 102, 241, 0.32);
+  --fs-text: #374151;
+  --fs-text-strong: #1f2937;
+  --fs-muted: #6b7280;
+  --fs-dim: #8b93a5;
+  --fs-accent: #6366f1;
+  --fs-accent-2: #6366f1;
+  --fs-accent-3: #4f46e5;
+  --fs-accent-4: #4338ca;
+  --fs-accent-deep: #eef2ff;
+  --fs-success: #059669;
+  --fs-danger: #e11d48;
+  --fs-warning: #b45309;
+  --fs-success-soft: #ecfdf5;
+  --fs-success-line: #a7f3d0;
+  --fs-danger-soft: #fff1f2;
+  --fs-danger-line: #fecdd3;
+  --fs-warning-soft: #fffbeb;
+  --fs-warning-line: #fde68a;
+  --fs-info-soft: #eef2ff;
+  --fs-info-line: #c7d2fe;
+
+  --fs-body-bg: radial-gradient(900px 420px at 50% -8%, rgba(165, 180, 252, 0.3), transparent 68%),
+    radial-gradient(760px 420px at 102% 65%, rgba(196, 181, 253, 0.12), transparent 70%),
+    radial-gradient(560px 380px at 0% 80%, rgba(129, 140, 248, 0.1), transparent 70%), var(--fs-bg);
+  --fs-card-bg: linear-gradient(180deg, #ffffff, #faf9ff);
+  --fs-card-bg-soft: linear-gradient(180deg, #fbfaff, #f7f6ff);
+  --fs-toolbar-bg: rgba(255, 255, 255, 0.86);
+  --fs-toolbar-line: rgba(55, 65, 81, 0.1);
+  --fs-control-bg: #ffffff;
+  --fs-control-bg-hover: #f7f6ff;
+  --fs-button-muted-bg: #eef2ff;
+  --fs-button-muted-bg-hover: #e0e7ff;
+  --fs-button-muted-text: #4338ca;
+  --fs-ghost-bg: rgba(255, 255, 255, 0.7);
+  --fs-ghost-hover: rgba(99, 102, 241, 0.1);
+  --fs-track-bg: rgba(99, 102, 241, 0.12);
+  --fs-accent-gradient: linear-gradient(135deg, #6366f1, #4f46e5);
+  --fs-brand-gradient: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
+  --fs-backdrop: rgba(30, 27, 75, 0.28);
+  --fs-shadow-card: 0 20px 44px -30px rgba(67, 56, 202, 0.22);
+  --fs-shadow-float: 0 22px 48px -22px rgba(67, 56, 202, 0.24);
+  --fs-shadow-toolbar: 0 16px 36px -22px rgba(67, 56, 202, 0.25);
+  --fs-shadow-glow: 0 12px 28px -10px rgba(99, 102, 241, 0.42);
+  --fs-shadow-glow-hover: 0 16px 34px -10px rgba(99, 102, 241, 0.5);
+  --fs-focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.22);
+}

@@ -1,0 +1,521 @@
+import { useEffect, useState } from 'react';
+import {
+  Brand,
+  Button,
+  Callout,
+  Card,
+  Dialog,
+  EmptyState,
+  IconButton,
+  MetricStrip,
+  Progress,
+  SegmentedControl,
+  StatusPill,
+  TextField,
+  Toggle,
+} from '../src/react';
+import { ArrowRightIcon, BookIcon, CheckIcon, LayersIcon, MoonIcon, SparkIcon, SunIcon } from './icons';
+
+type Theme = 'dark' | 'light';
+type StudyMode = 'study' | 'review' | 'spell';
+
+interface ChoiceOption {
+  id: string;
+  text: string;
+}
+
+const choices: ChoiceOption[] = [
+  { id: 'A', text: 'to walk without a fixed purpose' },
+  { id: 'B', text: 'to speak in a quiet voice' },
+  { id: 'C', text: 'to build something carefully' },
+  { id: 'D', text: 'to look after a child' },
+];
+
+const correctChoice = 'A';
+
+function sectionTitle(eyebrow: string, title: string, lead: string) {
+  return (
+    <div className="fs-section-head">
+      <p className="fs-eyebrow">{eyebrow}</p>
+      <h2 className="fs-section-head__title">{title}</h2>
+      <p className="fs-section-head__lead">{lead}</p>
+    </div>
+  );
+}
+
+function classNames(...values: Array<string | false | null | undefined>) {
+  return values.filter(Boolean).join(' ');
+}
+
+export function App({ initialTheme = 'dark' }: { initialTheme?: Theme }) {
+  const [theme, setTheme] = useState<Theme>(initialTheme);
+  const [mode, setMode] = useState<StudyMode>('study');
+  const [name, setName] = useState('');
+  const [autoPlay, setAutoPlay] = useState(true);
+  const [sound, setSound] = useState(true);
+  const [choice, setChoice] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  const isCorrect = submitted && choice === correctChoice;
+
+  return (
+    <div className="fs-app">
+      <header className="fs-topbar">
+        <Brand className="fs-topbar__brand" />
+        <nav className="fs-toolbar" aria-label="Showcase sections">
+          <a className="fs-toolbar__link" href="#foundations">
+            Foundations
+          </a>
+          <a className="fs-toolbar__link" href="#components">
+            Components
+          </a>
+          <a className="fs-toolbar__link" href="#patterns">
+            Patterns
+          </a>
+          <a className="fs-toolbar__link" href="#usage">
+            Usage
+          </a>
+        </nav>
+        <div className="fs-topbar__actions">
+          <IconButton
+            label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          >
+            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+          </IconButton>
+          <Button onClick={() => setDialogOpen(true)}>Preview dialog</Button>
+        </div>
+      </header>
+
+      <main className="fs-container demo-main">
+        <section className="fs-hero" aria-labelledby="demo-title">
+          <span className="fs-hero__pill">
+            <span className="fs-hero__dot" aria-hidden="true" />
+            Focus Study UI · v0.1
+          </span>
+          <h1 id="demo-title" className="fs-hero__title">
+            Make focus feel inviting.
+          </h1>
+          <p className="fs-hero__lead">
+            A dark-first design system for calm learning products — deep indigo surfaces, clear
+            warm feedback and just enough glow to make the next step feel close.
+          </p>
+          <div className="fs-hero__actions">
+            <a className="fs-btn fs-btn--primary fs-btn--lg" href="#patterns">
+              <span className="fs-btn__content">
+                Explore patterns
+                <ArrowRightIcon />
+              </span>
+            </a>
+            <a className="fs-btn fs-btn--ghost fs-btn--lg" href="#foundations">
+              <span className="fs-btn__content">See the tokens</span>
+            </a>
+          </div>
+          <p className="demo-hero-note">
+            Semantic tokens · CSS primitives · React components · portable DSH skill
+          </p>
+        </section>
+
+        <section aria-label="Design system at a glance">
+          <MetricStrip
+            ariaLabel="Focus Study UI at a glance"
+            items={[
+              { label: 'Design tokens', value: '80+' },
+              { label: 'Primitives', value: '13' },
+              { label: 'Themes', value: '2' },
+              { label: 'Dependencies', value: '1' },
+            ]}
+          />
+        </section>
+
+        <section id="foundations" className="fs-section" aria-labelledby="foundations-title">
+          {sectionTitle(
+            'Foundations',
+            'Tokens that carry the mood.',
+            'Every surface, border and glow resolves through a small set of semantic variables. Change the tokens, and the whole room changes with them.',
+          )}
+          <div className="fs-grid fs-grid--2 demo-grid">
+            <Card>
+              <div className="fs-card__head">
+                <h2 id="foundations-title" className="fs-card__title">
+                  Palette
+                </h2>
+                <StatusPill tone="info">Indigo night</StatusPill>
+              </div>
+              <div className="demo-palette" aria-label="Palette swatches">
+                {[
+                  ['Background', 'var(--fs-bg)'],
+                  ['Panel', 'var(--fs-panel)'],
+                  ['Indigo', 'var(--fs-accent)'],
+                  ['Mint', 'var(--fs-success)'],
+                  ['Rose', 'var(--fs-danger)'],
+                  ['Line', 'var(--fs-line-strong)'],
+                ].map(([label, color]) => (
+                  <div className="demo-swatch" key={label}>
+                    <span className="demo-swatch__chip" style={{ background: color }} aria-hidden="true" />
+                    <span className="demo-swatch__label">{label}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="demo-note">
+                The light theme is the same structure with a warm near-white stage, violet text
+                accents and softer violet-tinted shadows.
+              </p>
+            </Card>
+            <Card>
+              <div className="fs-card__head">
+                <h2 className="fs-card__title">Type and rhythm</h2>
+                <StatusPill tone="success">Clear</StatusPill>
+              </div>
+              <p className="fs-eyebrow">Display</p>
+              <p className="fs-display demo-type-display">Study, gently.</p>
+              <p className="fs-lead demo-type-lead">
+                A calm, confident voice for page titles — paired with compact labels and readable
+                supporting copy.
+              </p>
+              <div className="fs-row demo-type-meta">
+                <span className="fs-pill fs-pill--neutral">Eyebrow / 11</span>
+                <span className="fs-pill fs-pill--neutral">Body / 14.5</span>
+                <span className="fs-pill fs-pill--neutral">Mono / 14</span>
+              </div>
+            </Card>
+          </div>
+        </section>
+
+        <section id="components" className="fs-section" aria-labelledby="components-title">
+          {sectionTitle(
+            'Components',
+            'Primitives with a point of view.',
+            'Buttons, fields, switches and progress bars share the same radius, focus treatment and indigo glow — so a new screen feels native immediately.',
+          )}
+          <div className="fs-grid fs-grid--2 demo-grid">
+            <Card>
+              <div className="fs-card__head">
+                <h2 id="components-title" className="fs-card__title">
+                  Controls
+                </h2>
+                <StatusPill tone="info">Interactive</StatusPill>
+              </div>
+              <div className="fs-stack demo-controls">
+                <div className="fs-row demo-button-row">
+                  <Button>Primary</Button>
+                  <Button variant="muted">Muted</Button>
+                  <Button variant="ghost">Ghost</Button>
+                  <Button variant="danger">Danger</Button>
+                  <Button loading>Working</Button>
+                </div>
+
+                <SegmentedControl
+                  label="Session mode"
+                  options={[
+                    { value: 'study', label: 'Study' },
+                    { value: 'review', label: 'Review' },
+                    { value: 'spell', label: 'Spell' },
+                  ]}
+                  value={mode}
+                  onChange={setMode}
+                />
+
+                <TextField
+                  label="Learner name"
+                  placeholder="What should the desk call you?"
+                  hint="A small, friendly piece of context for the study card."
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                />
+
+                <div className="fs-stack demo-toggles">
+                  <Toggle
+                    label="Auto-play pronunciation"
+                    hint="Speak the prompt once when a new question appears."
+                    checked={autoPlay}
+                    onCheckedChange={setAutoPlay}
+                  />
+                  <Toggle
+                    label="Sound effects"
+                    hint="Feedback and game sounds only. Word audio is a separate control."
+                    checked={sound}
+                    onCheckedChange={setSound}
+                  />
+                </div>
+
+                <Progress label="Today's focus" value={7} max={10} />
+              </div>
+            </Card>
+
+            <Card className="demo-auth-card">
+              <div className="fs-stack">
+                <div className="fs-row demo-auth-top">
+                  <Brand />
+                  <StatusPill tone="success">
+                    <CheckIcon />
+                    Synced
+                  </StatusPill>
+                </div>
+                <div>
+                  <p className="fs-eyebrow">Welcome back</p>
+                  <h2 className="demo-auth-title">Pick up where you left off.</h2>
+                  <p className="fs-lead demo-auth-lead">
+                    A quiet account screen with just enough context to feel personal.
+                  </p>
+                </div>
+                <TextField label="Username" placeholder="Your username" />
+                <TextField label="Password" type="password" placeholder="Your password" />
+                <Button block size="lg">
+                  Continue studying
+                  <ArrowRightIcon />
+                </Button>
+                <div className="fs-row demo-auth-foot">
+                  <span>New here?</span>
+                  <a className="demo-link" href="#components">
+                    Create an account
+                  </a>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </section>
+
+        <section id="patterns" className="fs-section" aria-labelledby="patterns-title">
+          {sectionTitle(
+            'Patterns',
+            'A study desk, not a dashboard.',
+            'The signature composition: one clear question, generous answer rows, calm state feedback and a sense that progress is moving quietly in the background.',
+          )}
+          <div className="fs-grid fs-grid--2 demo-grid">
+            <Card>
+              <div className="fs-card__head">
+                <div>
+                  <p className="fs-eyebrow">Question 3 of 10</p>
+                  <h2 id="patterns-title" className="fs-card__title">
+                    What does “wander” mean?
+                  </h2>
+                </div>
+                <StatusPill tone="info">Indigo theme</StatusPill>
+              </div>
+              <div className="fs-stack">
+                {choices.map((item) => {
+                  const state =
+                    item.id === choice
+                      ? submitted
+                        ? item.id === correctChoice
+                          ? 'correct'
+                          : 'wrong'
+                        : 'selected'
+                      : submitted && item.id === correctChoice
+                        ? 'correct'
+                        : null;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={classNames('fs-choice', state && `fs-choice--${state}`)}
+                      onClick={() => {
+                        if (!submitted) setChoice(item.id);
+                      }}
+                      disabled={submitted}
+                      aria-pressed={choice === item.id}
+                    >
+                      <span className="fs-choice__letter">{item.id}</span>
+                      <span className="fs-choice__text">{item.text}</span>
+                    </button>
+                  );
+                })}
+                <div className="fs-row demo-pattern-actions">
+                  <Button onClick={() => setSubmitted(true)} disabled={!choice || submitted}>
+                    Check answer
+                  </Button>
+                  {submitted ? (
+                    <Button
+                      variant="ghost"
+                      onClick={() => {
+                        setChoice(null);
+                        setSubmitted(false);
+                      }}
+                    >
+                      Try again
+                    </Button>
+                  ) : null}
+                </div>
+                {submitted ? (
+                  <Callout
+                    tone={isCorrect ? 'success' : 'danger'}
+                    heading={isCorrect ? 'Correct — calm and clear.' : 'Not quite yet.'}
+                    role="status"
+                  >
+                    {isCorrect
+                      ? 'The walk without a fixed purpose is the right one. The glow is for progress, not distraction.'
+                      : 'The correct answer is A. The interface keeps the correction close without making a scene.'}
+                  </Callout>
+                ) : null}
+                <Callout tone="info" heading="Review round">
+                  Missed words come back after the first pass. The official score stays anchored to
+                  the first attempt, while the review is acknowledged separately.
+                </Callout>
+              </div>
+            </Card>
+
+            <div className="fs-stack">
+              <Card>
+                <div className="fs-card__head">
+                  <h2 className="fs-card__title">Quiet progress</h2>
+                  <StatusPill tone="success">
+                    <CheckIcon />
+                    On track
+                  </StatusPill>
+                </div>
+                <div className="fs-stack">
+                  <Progress label="Weekly rhythm" value={5} max={7} />
+                  <Progress label="Accuracy" value={86} max={100} tone="success" />
+                  <div className="fs-row">
+                    <StatusPill tone="success">Learned 86%</StatusPill>
+                    <StatusPill tone="info">Review 12</StatusPill>
+                    <StatusPill tone="neutral">New 34</StatusPill>
+                  </div>
+                  <Callout tone="neutral" heading="A softer kind of streak">
+                    Keep the cues small: a glow, a line of copy, a mark that gives the eye
+                    somewhere to rest.
+                  </Callout>
+                </div>
+              </Card>
+              <Card soft>
+                <EmptyState
+                  title="Nothing due right now"
+                  icon={<BookIcon />}
+                >
+                  The review queue is clear. A quiet empty state is part of the design, not an
+                  afterthought.
+                </EmptyState>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        <section id="usage" className="fs-section" aria-labelledby="usage-title">
+          {sectionTitle(
+            'Usage',
+            'Use it anywhere.',
+            'The package ships semantic CSS for plain HTML and a typed React surface for app screens. The same tokens drive both.',
+          )}
+          <div className="fs-grid fs-grid--2 demo-grid">
+            <Card>
+              <div className="fs-card__head">
+                <h2 id="usage-title" className="fs-card__title">
+                  In a new project
+                </h2>
+                <StatusPill tone="info">CSS + React</StatusPill>
+              </div>
+              <p className="demo-note">
+                Import the stylesheet once, then use the components. For plain HTML, use the class
+                names directly.
+              </p>
+              <pre className="demo-code">
+                <code>{`import 'focus-study-ui/styles.css';
+import { Button, Card } from 'focus-study-ui';
+
+<Card>
+  <Button>Start a session</Button>
+</Card>`}</code>
+              </pre>
+              <pre className="demo-code demo-code--small">
+                <code>{`<button class="fs-btn fs-btn--primary">
+  Start a session
+</button>`}</code>
+              </pre>
+              <div className="fs-row">
+                <Button variant="ghost">
+                  Copy token map
+                </Button>
+                <span className="demo-link">spec.md · tokens.json · skill/</span>
+              </div>
+            </Card>
+            <Card className="demo-principles">
+              <div className="fs-card__head">
+                <h2 className="fs-card__title">Three principles</h2>
+                <StatusPill tone="success">The brief</StatusPill>
+              </div>
+              <div className="fs-stack">
+                <div className="demo-principle">
+                  <span className="demo-principle__icon">
+                    <LayersIcon />
+                  </span>
+                  <div>
+                    <h3>Calm depth</h3>
+                    <p>Dark panels, one indigo light source, borders that whisper.</p>
+                  </div>
+                </div>
+                <div className="demo-principle">
+                  <span className="demo-principle__icon">
+                    <SparkIcon />
+                  </span>
+                  <div>
+                    <h3>Clear focus</h3>
+                    <p>One thing to answer next. Everything else steps back.</p>
+                  </div>
+                </div>
+                <div className="demo-principle">
+                  <span className="demo-principle__icon">
+                    <CheckIcon />
+                  </span>
+                  <div>
+                    <h3>Quiet feedback</h3>
+                    <p>Warm success, honest correction, motion only where it helps.</p>
+                  </div>
+                </div>
+              </div>
+              <div className="fs-row demo-principles__foot">
+                <StatusPill tone="neutral">System font stack</StatusPill>
+                <StatusPill tone="neutral">Dark / light</StatusPill>
+                <StatusPill tone="neutral">Reduced motion</StatusPill>
+              </div>
+            </Card>
+          </div>
+        </section>
+      </main>
+
+      <footer className="demo-footer">
+        <div className="fs-container demo-footer__inner">
+          <Brand />
+          <p className="demo-footer__note">
+            Focus Study UI · CSS tokens, framework-agnostic primitives and React components for
+            focused learning products.
+          </p>
+          <a className="demo-link" href="#demo-title">
+            Back to top
+          </a>
+        </div>
+      </footer>
+
+      <Dialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        title="Make room for focus."
+        lead="A first look at the Focus Study UI dialog: glassy backdrop, confident title and a clear next action."
+        actions={
+          <>
+            <Button variant="ghost" onClick={() => setDialogOpen(false)}>
+              Not now
+            </Button>
+            <Button onClick={() => setDialogOpen(false)}>
+              Start a session
+            </Button>
+          </>
+        }
+      >
+        <div className="fs-row">
+          <StatusPill tone="info">Preview</StatusPill>
+          <StatusPill tone="success">Ready</StatusPill>
+        </div>
+        <p className="demo-note">
+          Dialogs use the native dialog element, preserve the same token system and stay usable at
+          phone widths.
+        </p>
+      </Dialog>
+    </div>
+  );
+}

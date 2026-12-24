@@ -1,0 +1,196 @@
+/* Focus Study UI — base layer. Import this once with the tokens. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--fs-body-bg);
+  color: var(--fs-text);
+  font-family: var(--fs-font-ui);
+  font-size: var(--fs-font-size-base);
+  line-height: var(--fs-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+}
+
+::selection {
+  background: var(--fs-accent);
+  color: var(--fs-on-accent);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--fs-accent-3);
+  outline-offset: 2px;
+}
+
+.fs-app {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--fs-body-bg);
+  color: var(--fs-text);
+  font-family: var(--fs-font-ui);
+  font-size: var(--fs-font-size-base);
+  line-height: var(--fs-leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+.fs-container {
+  width: 100%;
+  max-width: var(--fs-content-max);
+  margin: 0 auto;
+  padding-right: var(--fs-space-6);
+  padding-left: var(--fs-space-6);
+}
+
+.fs-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fs-space-4);
+}
+
+.fs-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--fs-space-3);
+}
+
+.fs-grid {
+  display: grid;
+  gap: var(--fs-space-4);
+}
+
+.fs-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fs-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fs-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.fs-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fs-mono {
+  font-family: var(--fs-font-mono);
+}
+
+.fs-muted {
+  color: var(--fs-muted);
+}
+
+.fs-eyebrow {
+  color: var(--fs-muted);
+  font-size: var(--fs-font-size-xs);
+  font-weight: var(--fs-weight-semibold);
+  letter-spacing: 0.12em;
+  line-height: var(--fs-leading-snug);
+  text-transform: uppercase;
+}
+
+.fs-lead {
+  max-width: 48rem;
+  color: var(--fs-muted);
+  font-size: var(--fs-font-size-md);
+  line-height: var(--fs-leading-normal);
+}
+
+.fs-display {
+  color: var(--fs-text-strong);
+  font-size: var(--fs-font-size-display);
+  font-weight: var(--fs-weight-bold);
+  letter-spacing: -0.045em;
+  line-height: var(--fs-leading-tight);
+}
+
+@media (max-width: 920px) {
+  .fs-container {
+    padding-right: var(--fs-space-4);
+    padding-left: var(--fs-space-4);
+  }
+
+  .fs-grid--3,
+  .fs-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .fs-grid--2,
+  .fs-grid--3,
+  .fs-grid--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
