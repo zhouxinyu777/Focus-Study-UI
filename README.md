@@ -2,6 +2,8 @@
 
 A dark-first, indigo-lit **study desk design system** for calm learning products.
 
+[GitHub repository](https://github.com/zhouxinyu777/Focus-Study-UI)
+
 **Focus Study UI** extracts the visual language behind the KET Words study interface into a
 portable kit: semantic tokens, framework-agnostic CSS primitives, typed React components, a
 visual showcase and a self-contained DSH skill.

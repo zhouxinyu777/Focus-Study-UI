@@ -5,6 +5,14 @@
   "type": "module",
   "description": "Focus Study UI — a dark-first, indigo-lit study desk design system with CSS tokens, HTML/CSS primitives and React components.",
   "license": "UNLICENSED",
+  "homepage": "https://github.com/zhouxinyu777/Focus-Study-UI#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhouxinyu777/Focus-Study-UI.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zhouxinyu777/Focus-Study-UI/issues"
+  },
   "main": "./dist/react/index.js",
   "module": "./dist/react/index.js",
   "types": "./dist/react/index.d.ts",
