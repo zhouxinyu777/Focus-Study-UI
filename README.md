@@ -4,8 +4,7 @@ A dark-first, indigo-lit **study desk design system** for calm learning products
 
 [GitHub repository](https://github.com/zhouxinyu777/Focus-Study-UI)
 
-**Focus Study UI** extracts the visual language behind the KET Words study interface into a
-portable kit: semantic tokens, framework-agnostic CSS primitives, typed React components, a
+**Focus Study UI** is a visual language portable kit: semantic tokens, framework-agnostic CSS primitives, typed React components, a
 visual showcase and a self-contained DSH skill.
 
 <p align="center">
@@ -127,10 +126,6 @@ hues. The full token list is in [`tokens.json`](tokens.json) and
 - **Motion:** short fades and one-pixel lifts; reduced-motion support built in.
 - **Signature composition:** centred hero → quiet metric strip → generous cards → one clear
   next question.
-
-The kit contains no KET Words vocabulary, quiz engine, account API, audio synthesis or Garden
-effects. Those are product features. The optional `.fs-choice`, `.fs-feedback`, `.fs-hero`,
-`.fs-section` and `.fs-metrics` classes provide the visual patterns without the logic.
 
 ## Package layout
 

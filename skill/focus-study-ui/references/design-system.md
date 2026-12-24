@@ -10,10 +10,6 @@ Focus Study UI is a dark-first, indigo-lit "study desk" design system. It is del
 portable: semantic CSS variables carry the look, plain CSS classes implement the interface, and
 a small React layer exposes the same primitives with typed props and accessible defaults.
 
-The original reference implementation is the KET Words study interface. This kit extracts its
-visual language without carrying over its quiz logic, vocabulary, account system, audio engine
-or game-specific Garden effects.
-
 ---
 
 ## 1. Visual thesis
@@ -274,10 +270,6 @@ Override semantic tokens; do not edit component selectors:
 
 For a light-only or nested theme, set `data-fs-theme="light"` on a wrapper. Keep the
 `--fs-on-accent` contrast and re-check status soft/line tokens when changing hues.
-
-The system intentionally does not include KET-specific product features. If a project needs
-the Review Words phase, quiz logic, vocabulary data, audio synthesis, Garden effects or account
-API, implement those features separately and use the visual primitives above.
 
 ---
 

@@ -26,8 +26,6 @@ Use this skill when a project wants the Focus Study UI look and feel, or when re
 - a theme or palette that is too generic and needs the calm indigo desk atmosphere
 - a visual review for spacing, surface depth, focus states and feedback rhythm
 
-Do not pull in KET Words-specific features (vocabulary, quiz engine, Garden effects, account API) as part of the visual system. Those are product features, not tokens or primitives.
-
 ## Integration
 
 ### React project
@@ -81,7 +79,6 @@ Do not duplicate the component CSS per theme. Override semantic tokens only wher
    - Never rely on color alone for selected/correct/wrong states.
    - Preserve the visible focus ring and reduced-motion behavior.
 6. **Responsive by default.** Lay out at 390px and 1440px. Use `.fs-grid--2/3/4`, `.fs-container`, and the stack/row helpers rather than nested fixed widths.
-7. **No product leakage.** Keep KET Words copy, vocabulary and feature names out of new projects unless the project explicitly asks for them.
 
 ## Visual recipes
 
