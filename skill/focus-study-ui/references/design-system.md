@@ -1,12 +1,12 @@
 # Focus Study UI — Design Specification
 
-**Version:** 0.3.0
+**Version:** 0.4.0
 
-**Status:** v0.3 reference kit with three color skins and six color modes
+**Status:** v0.4 reference kit with four color skins and eight color modes
 
 **Prefix:** `fs`
 
-Focus Study UI is a study desk design system with three color skins. It is deliberately
+Focus Study UI is a study desk design system with four color skins. It is deliberately
 portable: semantic CSS variables carry the look, plain CSS classes implement the interface, and
 a small React layer exposes the same primitives with typed props and accessible defaults.
 
@@ -26,13 +26,16 @@ a small React layer exposes the same primitives with typed props and accessible 
 The light theme keeps the same geometry and rhythm, moving to a warm near-white stage with
 violet-tinted shadows and dark slate text.
 
-Version 0.3 ships three color skins:
+Version 0.4 ships four color skins:
 
 - **Focus Indigo (default):** Indigo Night (dark) and Indigo Day (light).
 - **Notion:** Notion Paper (light) and Notion Ink (dark companion), extracted from the supplied
   *Notion — work with a wink* design reference.
 - **Grain:** Grain Mint (light) and Grain Night (dark companion), extracted from the supplied
   *Grain — mint lit workspaces* design reference.
+- **XDF:** XDF Green (light) and XDF Night (dark companion), extracted from the supplied XDF
+  brand color sheet (*XDF_Color_Pattern.pdf*): standard XDF Green, six green/teal shades and six
+  orange/yellow auxiliaries.
 
 A skin only swaps color, surface, shadow and gradient tokens. Type, spacing, radii, motion and
 component structure stay identical.
@@ -59,6 +62,7 @@ Tokens use the `--fs-` prefix and are defined in `src/styles/tokens.css` (built 
 | **Focus Indigo** | default, or `data-fs-skin="focus"` | Dark | Indigo Day | Indigo Night |
 | **Notion** | `data-fs-skin="notion"` | Light | Notion Paper | Notion Ink |
 | **Grain** | `data-fs-skin="grain"` | Light | Grain Mint | Grain Night |
+| **XDF** | `data-fs-skin="xdf"` | Light | XDF Green | XDF Night |
 
 - Focus Indigo is the default palette on `:root`. `data-theme="light"` on the root selects
   Indigo Day.
@@ -66,8 +70,10 @@ Tokens use the `--fs-` prefix and are defined in `src/styles/tokens.css` (built 
   `data-theme="dark"` selects Notion Ink.
 - Grain is opt-in on the root with `data-fs-skin="grain"`. Its default is Grain Mint;
   `data-theme="dark"` selects Grain Night.
+- XDF is opt-in on the root with `data-fs-skin="xdf"`. Its default is XDF Green;
+  `data-theme="dark"` selects XDF Night.
 - `data-fs-theme="light"` on a wrapper remains available for scoping light sections in the
-  default Focus Indigo skin. For Notion and Grain, set `data-theme` on the root.
+  default Focus Indigo skin. For Notion, Grain and XDF, set `data-theme` on the root.
 - Consumers should override semantic tokens after import rather than rewriting component CSS.
 - Component CSS must not introduce a new palette outside token definitions.
 
@@ -75,6 +81,7 @@ Tokens use the `--fs-` prefix and are defined in `src/styles/tokens.css` (built 
 // one call from the typed React surface
 setAppearance('notion', 'light');
 setAppearance('grain', 'light');
+setAppearance('xdf', 'light');
 
 // or the equivalent root attributes
 document.documentElement.dataset.fsSkin = 'notion';
@@ -82,8 +89,9 @@ document.documentElement.dataset.theme = 'light';
 ```
 
 `tokens.json` keeps the original `themes.dark` / `themes.light` Focus Indigo data and adds
-`skins.<skin>.themes.<mode>.tokens` as complete resolved maps. `skins.notion.sourcePalette` and
-`skins.grain.sourcePalette` record the extracted source colors. The full extractions and mappings live in
+`skins.<skin>.themes.<mode>.tokens` as complete resolved maps. `skins.notion.sourcePalette`,
+`skins.grain.sourcePalette` and `skins.xdf.sourcePalette` record the extracted source colors.
+The full extractions and mappings live in
 [`skins.md`](skins.md).
 
 ### Focus Indigo core colour tokens
@@ -167,12 +175,39 @@ white labels reach AA contrast; the bright green `#00b96c`, mint and ice edge ar
 Grain does not define error/warning colors, so those semantic roles are derived. See
 [`skins.md`](skins.md) for the full source palette table.
 
+### XDF core colour mapping
+
+| Semantic token | XDF Green | XDF Night | Use |
+|---|---|---|---|
+| `--fs-bg` | `#ffffff` | `#04201c` | Page stage |
+| `--fs-bg-deep` | `#f1f7f5` | `#001310` | Code, deep wells |
+| `--fs-panel` | `#ffffff` | `#082b27` | Dialog and control fills |
+| `--fs-panel-soft` | `#f4f9f8` | `#06231f` | Secondary surfaces |
+| `--fs-line` | `#dfeae7` | `rgba(164,224,213,.14)` | Borders and separators |
+| `--fs-text` | `#17332f` | `#eaf7f4` | Body copy |
+| `--fs-text-strong` | `#0a2421` | `#ffffff` | Headings and values |
+| `--fs-muted` | `#5b706c` | `#a8c4bf` | Supporting copy |
+| `--fs-accent` | `#00695f` | `#35b597` | Primary action (XDF Green; aqua in Night) |
+| `--fs-accent-2` | `#f39800` | `#f6ab00` | Warm orange accent and hero dot |
+| `--fs-accent-3` | `#005e5a` | `#a8e0d2` | Accent text and labels |
+| `--fs-accent-deep` | `#e2f3f0` | `#005256` | Soft/deep accent field |
+| `--fs-success` | `#007572` | `#35b597` | Correct, on track |
+| `--fs-danger` | `#b23a00` | `#ff9a6c` | Error, destructive (derived) |
+| `--fs-warning` | `#8a5b00` | `#ffb34d` | Caution (derived) |
+| `--fs-info-soft` | `#e8f5f3` | `rgba(0,147,128,.18)` | Info surfaces |
+
+XDF's standard green `#00695F` and its green/teal and orange/yellow spectrum come directly from
+the color sheet. The sheet has no error/warning or full neutral set, so those roles are derived
+for the skin while XDF Green remains the white-label primary action. XDF Night uses aqua
+`#35B597` with dark pine labels. See [`skins.md`](skins.md) for the complete source
+palette and mapping.
+
 ### Skin-sensitive extension tokens
 
 0.2 added `--fs-accent-border`, `--fs-accent-gradient-hover`, `--fs-shadow-card-hover`,
 `--fs-progress-glow`, `--fs-progress-success-glow`, `--fs-progress-danger-glow` and
 `--fs-hero-dot-glow`. These remove hard-coded indigo colors from the component layer so the
-Notion and Grain skins can use their own action fills, shadows and glows instead.
+Notion, Grain and XDF skins can use their own action fills, shadows and glows instead.
 
 ### Typography
 
@@ -224,8 +259,9 @@ Variants: `primary`, `muted`, `ghost`, `danger`. Sizes: `sm`, `md`, `lg`. Modifi
 `block`, `icon`, loading spinner.
 
 - Primary uses the active skin's accent gradient and glow. Focus Indigo uses an indigo gradient
-  with glow; Notion uses flat action blue; Grain uses action green with a restrained green glow.
-  Grain Night uses dark ink labels on bright green (`--fs-on-accent: #061f13`).
+  with glow; Notion uses flat action blue; Grain uses action green with a restrained green glow;
+  XDF Green uses XDF Green-to-teal with a green glow, and XDF Night uses aqua with dark pine
+  labels (`--fs-on-accent: #04201c`).
 - Muted is a solid low-emphasis fill.
 - Ghost is glassy with a hairline border.
 - Danger uses the soft rose fill with danger text.
@@ -239,8 +275,9 @@ React: `<Button variant="ghost">…</Button>`, `<IconButton label="Close">…</I
 The default panel uses the active skin's surface and shadow: Focus Indigo uses a soft vertical
 gradient with glow; Notion uses `#f9f9f8` paper panels with four-layer paper elevation (Paper)
 or ink gradient panels (Ink); Grain uses white panels with quiet tile lift and contact shadow
-(Mint) or ink panels (Night). Modifiers: `soft`, `flat`, `interactive`. The interactive
-modifier adds a 2px lift on hover.
+(Mint) or ink panels (Night); XDF uses white panels with green-tinted lift (Green) or pine
+gradient panels (Night). Modifiers: `soft`, `flat`, `interactive`. The interactive modifier
+adds a 2px lift on hover.
 
 Use `.fs-card__head`, `.fs-card__title`, `.fs-card__meta` and `.fs-card__lead` for the standard
 header rhythm.
@@ -350,9 +387,10 @@ an error.
 - Honor `prefers-reduced-motion`; the base layer removes transforms/animations.
 - Do not encode state in colour alone: pair colour with text, an icon or `aria-pressed`.
 - Check contrast after changing skin or theme tokens. Primary fills use `--fs-on-accent` (white
-  in Focus Indigo and Notion; ink in Grain Night); body text and muted copy should remain at
-  accessible contrast.
-- Test at 390px and 1440px in all six color modes (Focus Night/Day, Notion Paper/Ink, Grain Mint/Night).
+  in Focus Indigo, Notion, Grain Mint and XDF Green; ink in Grain Night and XDF Night); body text
+  and muted copy should remain at accessible contrast.
+- Test at 390px and 1440px in all eight color modes (Focus Night/Day, Notion Paper/Ink, Grain
+  Mint/Night, XDF Green/Night).
 
 ---
 
@@ -374,7 +412,7 @@ rather than editing component selectors:
 }
 ```
 
-A fourth skin is a new block that supplies the same semantic color contract:
+A fifth skin is a new block that supplies the same semantic color contract:
 
 ```css
 :root[data-fs-skin='ocean'] {
@@ -389,7 +427,7 @@ A fourth skin is a new block that supplies the same semantic color contract:
 
 Keep the `--fs-on-accent` contrast and re-check status soft/line tokens when changing hues.
 For a scoped light section in the default Focus Indigo skin, `data-fs-theme="light"` still
-works; Notion and Grain use the root `data-theme` attribute.
+works; Notion, Grain and XDF use the root `data-theme` attribute.
 
 ---
 
@@ -399,7 +437,7 @@ works; Notion and Grain use the root `data-theme` attribute.
 - `pnpm typecheck` covers the React surface, the demo and configs.
 - `pnpm build` emits the typed React library, a standalone CSS bundle and `tokens.json`, then
   builds the showcase into `site/`.
-- The showcase is the visual reference for all three skins, all six color modes, desktop/mobile
+- The showcase is the visual reference for all four skins, all eight color modes, desktop/mobile
   layouts and interactive states.
 
 This release keeps the design system intentionally small. Add new primitives only when the same
@@ -409,4 +447,4 @@ colours.
 
 ---
 
-_Synced from Focus Study UI v0.3.0 by `pnpm sync:skill`._
+_Synced from Focus Study UI v0.4.0 by `pnpm sync:skill`._

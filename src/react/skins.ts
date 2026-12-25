@@ -1,4 +1,4 @@
-export const SKIN_IDS = ['focus', 'notion', 'grain'] as const;
+export const SKIN_IDS = ['focus', 'notion', 'grain', 'xdf'] as const;
 export type SkinId = (typeof SKIN_IDS)[number];
 
 export const APPEARANCE_THEMES = ['dark', 'light'] as const;
@@ -39,10 +39,18 @@ export const SKINS: readonly SkinDefinition[] = [
     defaultTheme: 'light',
     themes: { dark: 'Grain Night', light: 'Grain Mint' },
   },
+  {
+    id: 'xdf',
+    label: 'XDF',
+    description:
+      'A brand color skin extracted from the XDF color-pattern sheet: standard XDF Green #00695F, six green/teal shades and six warm orange/yellow shades.',
+    defaultTheme: 'light',
+    themes: { dark: 'XDF Night', light: 'XDF Green' },
+  },
 ];
 
 export function isSkinId(value: string | null | undefined): value is SkinId {
-  return value === 'focus' || value === 'notion' || value === 'grain';
+  return value === 'focus' || value === 'notion' || value === 'grain' || value === 'xdf';
 }
 
 export function getSkinDefinition(skin: SkinId): SkinDefinition {

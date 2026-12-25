@@ -66,6 +66,15 @@ const grainDarkOverrides = declarations(
     /:root\[data-fs-skin='grain'\]\[data-theme='dark'\]\s*\{([\s\S]*?)\n\}/,
   ),
 );
+const xdfLightOverrides = declarations(
+  blockOf(tokensSource, /:root\[data-fs-skin='xdf'\]\s*\{([\s\S]*?)\n\}/),
+);
+const xdfDarkOverrides = declarations(
+  blockOf(
+    tokensSource,
+    /:root\[data-fs-skin='xdf'\]\[data-theme='dark'\]\s*\{([\s\S]*?)\n\}/,
+  ),
+);
 
 function resolved(overrides = {}) {
   return { ...baseTokens, ...overrides };
@@ -133,10 +142,28 @@ const grainSourcePalette = {
   planGroupGray: '#6b6b6b',
 };
 
+// Transcribed from the supplied one-page "XDF_Color_Pattern.pdf" brand color sheet:
+// standard XDF Green (Pantone 329C) plus six green/teal and six orange/yellow auxiliaries.
+const xdfSourcePalette = {
+  brandGreen: '#00695f',
+  greenDeepest: '#005256',
+  greenDark: '#005e5a',
+  greenTeal: '#007572',
+  greenFresh: '#00896c',
+  greenBright: '#009380',
+  tealLight: '#35b597',
+  orangeDeep: '#ec6c00',
+  orange: '#ef8200',
+  orangeLight: '#f39800',
+  amber: '#f6ab00',
+  amberLight: '#fabe32',
+  yellow: '#ffd21e',
+};
+
 const tokenJson = {
   name: 'Focus Study UI',
   description:
-    'A study desk design system with three color skins. Focus Indigo is dark-first with a light mode; Notion is light-first with Notion Ink; Grain is light-first with Grain Night. Shared type, spacing, radii and motion stay constant across skins.',
+    'A study desk design system with four color skins. Focus Indigo is dark-first with a light mode; Notion, Grain and XDF are light-first with dark companions. Shared type, spacing, radii and motion stay constant across skins.',
   version: packageJson.version,
   prefix: 'fs',
   source: 'src/styles/tokens.css',
@@ -179,6 +206,18 @@ const tokenJson = {
         light: { label: 'Grain Mint', tokens: resolved(grainLightOverrides) },
       },
     },
+    xdf: {
+      label: 'XDF',
+      description:
+        'A brand color skin extracted from XDF_Color_Pattern.pdf: standard XDF Green #00695F, six green/teal shades and six orange/yellow shades.',
+      defaultTheme: 'light',
+      sourceDocument: 'XDF_Color_Pattern.pdf',
+      sourcePalette: xdfSourcePalette,
+      themes: {
+        dark: { label: 'XDF Night', tokens: resolved(xdfDarkOverrides) },
+        light: { label: 'XDF Green', tokens: resolved(xdfLightOverrides) },
+      },
+    },
   },
   // Kept for consumers of the original token map. These are Focus Indigo's dark base and
   // light overrides; use `skins` for complete resolved maps of every skin/theme pair.
@@ -193,5 +232,5 @@ writeFileSync(join(root, 'tokens.json'), tokenText, 'utf8');
 writeFileSync(join(dist, 'tokens.json'), tokenText, 'utf8');
 
 console.log(
-  `[focus-study-ui] CSS bundle: ${layeredFiles.join(', ')} -> dist/focus-study-ui.css (${standalone.length} chars); tokens.json (${Object.keys(baseTokens).length} base tokens; ${Object.keys(notionLightOverrides).length}/${Object.keys(notionDarkOverrides).length} notion overrides; ${Object.keys(grainLightOverrides).length}/${Object.keys(grainDarkOverrides).length} grain overrides)`,
+  `[focus-study-ui] CSS bundle: ${layeredFiles.join(', ')} -> dist/focus-study-ui.css (${standalone.length} chars); tokens.json (${Object.keys(baseTokens).length} base tokens; ${Object.keys(notionLightOverrides).length}/${Object.keys(notionDarkOverrides).length} notion overrides; ${Object.keys(grainLightOverrides).length}/${Object.keys(grainDarkOverrides).length} grain overrides; ${Object.keys(xdfLightOverrides).length}/${Object.keys(xdfDarkOverrides).length} xdf overrides)`,
 );

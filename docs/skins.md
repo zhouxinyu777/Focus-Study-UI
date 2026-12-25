@@ -1,12 +1,13 @@
-# Skins — Focus Indigo, Notion and Grain
+# Skins — Focus Indigo, Notion, Grain and XDF
 
-Focus Study UI 0.3 ships **three color skin families** and **six color modes**:
+Focus Study UI 0.4 ships **four color skin families** and **eight color modes**:
 
 | Skin | `data-fs-skin` | Signature theme | Light mode | Dark mode |
 |---|---|---|---|---|
 | **Focus Indigo** | `focus` (default) | Dark | Indigo Day | Indigo Night |
 | **Notion** | `notion` | Light | Notion Paper | Notion Ink |
 | **Grain** | `grain` | Light | Grain Mint | Grain Night |
+| **XDF** | `xdf` | Light | XDF Green | XDF Night |
 
 A skin swaps the color pattern: surfaces, ink, accent, status colors, gradients, shadows and focus
 ring. Type, spacing, radii, motion and component geometry stay constant, so every primitive and
@@ -34,6 +35,12 @@ Set the skin on the document root. The existing `data-theme` attribute still cho
 
 <!-- Grain, Grain Night -->
 <html lang="en" data-fs-skin="grain" data-theme="dark">
+
+<!-- XDF, XDF Green -->
+<html lang="en" data-fs-skin="xdf" data-theme="light">
+
+<!-- XDF, XDF Night -->
+<html lang="en" data-fs-skin="xdf" data-theme="dark">
 ```
 
 With JavaScript:
@@ -50,6 +57,8 @@ import { SKINS, setAppearance, setSkin, setTheme } from 'focus-study-ui';
 
 setAppearance('grain', 'light'); // Grain Mint
 setAppearance('grain', 'dark');  // Grain Night
+setAppearance('xdf', 'light');   // XDF Green
+setAppearance('xdf', 'dark');    // XDF Night
 setAppearance('notion', 'light'); // Notion Paper
 setAppearance('focus', 'dark');   // Indigo Night, default
 setSkin('grain');                 // skin only
@@ -62,10 +71,11 @@ appearance. The demo's top-bar segmented control and its Skins section both use 
 
 **Scope:** set `data-fs-skin` on the document root. `data-theme` is also root-level for all skins.
 `data-fs-theme="light"` remains available for scoping a light section inside the default Focus
-skin; for Notion and Grain, use the root `data-theme` attribute.
+skin; for Notion, Grain and XDF, use the root `data-theme` attribute.
 
-If no `data-theme` is set, the skin's signature theme applies: Focus Indigo is dark; Notion and
-Grain are light. Grain Mint is the default Grain mode and Grain Night is the dark companion.
+If no `data-theme` is set, the skin's signature theme applies: Focus Indigo is dark; Notion,
+Grain and XDF are light. Grain Mint is the default Grain mode and Grain Night is the dark
+companion. XDF Green is the default XDF mode and XDF Night is the dark companion.
 
 ## Token source of truth
 
@@ -74,8 +84,9 @@ Grain are light. Grain Mint is the default Grain mode and Grain Night is the dar
   - `skins.focus.themes.dark|light.tokens` — complete resolved maps (101 tokens each).
   - `skins.notion.themes.dark|light.tokens` — complete resolved maps (101 tokens each).
   - `skins.grain.themes.dark|light.tokens` — complete resolved maps (101 tokens each).
-  - `skins.notion.sourcePalette` and `skins.grain.sourcePalette` — the source colors transcribed
-    from the two reference documents.
+  - `skins.xdf.themes.dark|light.tokens` — complete resolved maps (101 tokens each).
+  - `skins.notion.sourcePalette`, `skins.grain.sourcePalette` and `skins.xdf.sourcePalette` —
+    the source colors transcribed from the reference documents.
   - `themes.dark` and `themes.light` — the original Focus Indigo base/overrides, kept for
     consumers of the first token map.
 
@@ -224,27 +235,93 @@ ink and graphite neutrals plus action green, mint and ice:
 - Soft dark neutral shadows; green glow is restrained to active controls, focus and progress.
 - Derived warm feedback: danger `#ff806e`, warning `#ffc857`.
 
+## XDF skin — extracted from the brand color sheet
+
+Source: **XDF_Color_Pattern.pdf** — a one-page sheet titled **主品牌视觉识别规范** from the
+**新东方品牌视觉识别系统** (XDF brand visual identity system). The standard color is **XDF Green
+`#00695F`** (Pantone 329C; CMYK 100/50/70/0; RGB 0/105/95). Six green/teal and six orange/yellow
+auxiliary shades complete the pattern.
+
+This is a **color** extraction. The sheet has no interface layouts, typography or components; it
+is not a UI style guide. XDF Green and the extracted spectrum are mapped onto Focus Study UI's
+existing geometry and semantic token contract.
+
+### Source palette
+
+| Group | Name | Hex | CMYK | RGB | Mapping |
+|---|---|---|---|---|---|
+| Standard | XDF Green | `#00695F` | 100/50/70/0 | 0/105/95 | `--fs-accent` and action-gradient start (XDF Green); white labels pass at 6.59:1 |
+| Green | Deep teal | `#005256` | 100/70/70/0 | 0/82/86 | `--fs-accent-4` (Green); `--fs-accent-deep` (Night); deep green text |
+| Green | Dark teal | `#005E5A` | 100/60/70/0 | 0/94/90 | `--fs-accent-3` (Green); accent text |
+| Green | Teal | `#007572` | 100/40/60/0 | 0/117/114 | `--fs-success` (Green); action-gradient end |
+| Green | Fresh green | `#00896C` | 100/20/70/0 | 0/137/108 | Source palette; custom fresh-green details |
+| Green | Bright green | `#009380` | 100/10/60/0 | 0/147/128 | Source palette; custom green details |
+| Green | Aqua | `#35B597` | 70/0/50/0 | 53/181/151 | `--fs-accent` and `--fs-success` (Night); bright green action |
+| Warm | Deep orange | `#EC6C00` | 0/70/100/0 | 236/108/0 | `--fs-danger-line` (Green); reference for derived danger |
+| Warm | Orange | `#EF8200` | 0/60/100/0 | 239/130/0 | Source palette; custom warm details |
+| Warm | Orange light | `#F39800` | 0/50/100/0 | 243/152/0 | `--fs-accent-2` (Green); warm accent/dot; reference for warning |
+| Warm | Amber | `#F6AB00` | 0/40/100/0 | 246/171/0 | `--fs-accent-2` (Night); `--fs-warning-line` (Green) |
+| Warm | Amber light | `#FABE32` | 0/30/100/0 | 250/190/50 | Source palette; custom warm details |
+| Warm | Yellow | `#FFD21E` | 0/20/90/0 | 255/210/30 | Source palette; custom warm details |
+
+### Accessible derived shades
+
+The sheet defines brand colors only; XDF Green and the auxiliary spectrum are not all suitable
+for small text on white.
+
+- `--fs-accent: #00695F` is the standard green and carries white button labels at 6.59:1.
+- `--fs-accent-3: #005E5A` and `--fs-accent-4: #005256` are darker green text/link shades.
+- `--fs-success: #007572` (Green) is teal; `--fs-success: #35B597` (Night) uses the aqua swatch
+  with light text.
+- The source has no error/warning colors. Derived semantic shades: danger `#B23A00` on
+  `#FFF0E6` (5.39:1) and warning `#8A5B00` on `#FFF4D6` (5.36:1); Night danger `#FF9A6C` and
+  warning `#FFB34D`.
+- XDF Green's neutrals are derived from the deep green family: `--fs-text: #17332F`,
+  `--fs-text-strong: #0A2421`, muted `#5B706C`, quiet `#627672`.
+- XDF Night uses `#04201C` stage, `#082B27` panels, `#0E3A35` raised controls, and the bright
+  aqua `#35B597` action with dark pine `#04201C` labels (6.68:1).
+
+### XDF Green — light
+
+- White canvas with a soft green/teal pool and a warm orange/yellow wash in the page atmosphere.
+- White cards, white controls, XDF Green primary action (gradient to `#007572`), white labels and
+  a restrained green glow.
+- Teal success, pale green-tinted info surface, green-tinted shadows; orange `#F39800` is the
+  warm secondary accent (hero dot) and the warning family uses the amber/yellow end of the sheet.
+- Warm rust danger and amber warning are derived feedback colors, never the raw orange for
+  small text.
+
+### XDF Night — dark companion
+
+- Deep pine stage `#04201C`, panels `#082B27`, soft fields `#06231F`, raised controls `#0E3A35`.
+- Bright aqua-green `#35B597` action with dark pine labels; `#A8E0D2` accent text; the warm
+  secondary accent becomes amber `#F6AB00`.
+- A subtle XDF green glow at the top and a warm orange glow toward the right.
+- Teal success, orange-coral danger `#FF9A6C`, amber warning `#FFB34D`, and green-tinted lines.
+
 ## Comparison at a glance
 
-| | Focus Indigo | Notion | Grain |
-|---|---|---|---|
-| Signature mode | Dark | Light | Light |
-| Stage | Deep navy with indigo/sky radial glow | White paper, no atmosphere (Paper) / ink black with ultramarine glow (Ink) | Milk-white with mint/ice pools (Mint) / graphite black with mint glow (Night) |
-| Primary action | Indigo gradient with glow | Flat action blue `#0075de` | Flat action green `#007a47`; bright green hover cue |
-| Cards | Translucent gradient panels, indigo shadow | `#f9f9f8` panels, paper elevation (Paper) / ink gradient panels (Ink) | White panels, quiet tile lift and metric contact shadows (Mint) / ink panels (Night) |
-| Success / danger / warning | Mint / rose / amber | Teal / portrait red / golden yellow | Green / derived red / derived amber |
-| Signature accent | Indigo + lavender | Action blue + pale blue + lavender | Action green + bright green + mint + ice |
-| Shadow language | Soft indigo glow | Four-layer paper elevation | Tile lift + contact shadow; restrained green glow |
+| | Focus Indigo | Notion | Grain | XDF |
+|---|---|---|---|---|
+| Signature mode | Dark | Light | Light | Light |
+| Stage | Deep navy with indigo/sky radial glow | White paper, no atmosphere (Paper) / ink black with ultramarine glow (Ink) | Milk-white with mint/ice pools (Mint) / graphite black with mint glow (Night) | White with green/teal and warm yellow pools (Green) / deep pine with green and orange glows (Night) |
+| Primary action | Indigo gradient with glow | Flat action blue `#0075de` | Flat action green `#007a47`; bright green hover cue | XDF Green gradient to `#007572` with glow (Green) / bright aqua `#35B597` with dark pine labels (Night) |
+| Cards | Translucent gradient panels, indigo shadow | `#f9f9f8` panels, paper elevation (Paper) / ink gradient panels (Ink) | White panels, quiet tile lift and metric contact shadows (Mint) / ink panels (Night) | White panels, green-tinted lift (Green) / pine gradient panels (Night) |
+| Success / danger / warning | Mint / rose / amber | Teal / portrait red / golden yellow | Green / derived red / derived amber | Teal / derived rust / derived amber (Green) / aqua, coral, amber (Night) |
+| Signature accent | Indigo + lavender | Action blue + pale blue + lavender | Action green + bright green + mint + ice | XDF Green + deep teal + orange-to-yellow spectrum |
+| Shadow language | Soft indigo glow | Four-layer paper elevation | Tile lift + contact shadow; restrained green glow | Green-tinted lift and green/orange ambient washes |
 
 ## Do / don't for skins
 
 - **Do** switch with `setAppearance` or the two root attributes; keep the CSS import once.
 - **Do** set `data-theme` for the mode; `data-fs-skin` is not a theme.
-- **Don't** copy Notion's or Grain's layout, typography, illustrations or page recipes into Focus
-  Study UI as part of these skins; the contract is color and surface only.
+- **Don't** copy Notion's, Grain's or XDF's layout, typography, illustrations or page recipes into
+  Focus Study UI as part of these skins; the contract is color and surface only.
 - **Don't** hard-code raw reference hex values in product components — use the semantic tokens or
   add a new token before adding a one-off color.
 - **Don't** use Grain's raw `#009959` for white-label buttons or small text; use the accessible
   `--fs-accent` / `--fs-accent-3` tokens in Mint.
+- **Don't** put XDF's raw orange/yellow swatches on small text; use the derived danger/warning
+  or accent tokens. XDF Green's standard green is the accessible primary action token.
 - **Don't** use a skin's status text colors on the wrong mode; re-check contrast after any
   custom token override.

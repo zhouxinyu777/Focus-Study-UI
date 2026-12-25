@@ -41,7 +41,34 @@ const SKIN_OPTIONS: ReadonlyArray<{ value: SkinId; label: string }> = [
   { value: 'focus', label: 'Focus' },
   { value: 'notion', label: 'Notion' },
   { value: 'grain', label: 'Grain' },
+  { value: 'xdf', label: 'XDF' },
 ];
+
+const SKIN_CARD_META: Record<
+  SkinId,
+  { eyebrow: string; paletteName: string; swatches: string[] }
+> = {
+  focus: {
+    eyebrow: 'Default skin',
+    paletteName: 'Original palette',
+    swatches: ['#111827', '#1f2937', '#6366f1', '#818cf8', '#34d399', '#fb7185'],
+  },
+  notion: {
+    eyebrow: 'Second skin · extracted palette',
+    paletteName: 'Notion palette',
+    swatches: ['#ffffff', '#f6f5f4', '#0075de', '#e6f3fe', '#eadbfa', '#f64932', '#ffb110', '#03c1ba'],
+  },
+  grain: {
+    eyebrow: 'Third skin · extracted palette',
+    paletteName: 'Grain palette',
+    swatches: ['#fafafa', '#ffffff', '#007a47', '#00b96c', '#ddfbef', '#c9e2f5', '#313232', '#e6e6e6'],
+  },
+  xdf: {
+    eyebrow: 'Fourth skin · brand color pattern',
+    paletteName: 'XDF palette',
+    swatches: ['#ffffff', '#00695f', '#005256', '#007572', '#35b597', '#ec6c00', '#f39800', '#ffd21e'],
+  },
+};
 
 function sectionTitle(eyebrow: string, title: string, lead: string) {
   return (
@@ -88,8 +115,18 @@ export function App({
   const activeSkin = getSkinDefinition(skin);
   const isNotionSkin = skin === 'notion';
   const isGrainSkin = skin === 'grain';
-  const paletteSwatches: Array<[string, string]> = isGrainSkin
+  const isXdfSkin = skin === 'xdf';
+  const paletteSwatches: Array<[string, string]> = isXdfSkin
     ? [
+        ['XDF Green', '#00695f'],
+        ['Deep teal', '#005256'],
+        ['Fresh teal', '#007572'],
+        ['Bright green', '#35b597'],
+        ['Orange', '#ec6c00'],
+        ['Amber', '#f6ab00'],
+      ]
+    : isGrainSkin
+      ? [
         ['Milk white', 'var(--fs-bg)'],
         ['White', 'var(--fs-panel)'],
         ['Action green', 'var(--fs-accent)'],
@@ -106,7 +143,7 @@ export function App({
         ['Portrait red', 'var(--fs-danger)'],
         ['Hairline', 'var(--fs-line)'],
       ]
-      : [
+        : [
           ['Background', 'var(--fs-bg)'],
           ['Panel', 'var(--fs-panel)'],
           ['Indigo', 'var(--fs-accent)'],
@@ -114,15 +151,19 @@ export function App({
           ['Rose', 'var(--fs-danger)'],
           ['Line', 'var(--fs-line-strong)'],
         ];
-  const heroLead = isGrainSkin
+  const heroLead = isXdfSkin
     ? theme === 'dark'
-      ? 'The dark companion built from the Grain palette — charcoal ink, mint glow, action green and cool ice accents.'
-      : 'A mint-lit color skin drawn from the Grain reference — milk-white fields, graphite type, action green and cool ice accents.'
-    : isNotionSkin
+      ? 'XDF Night — a dark companion built from the XDF palette, with deep pine and teal grounds, bright XDF green and warm orange-yellow accents.'
+      : 'An XDF brand color skin — standard XDF Green, six fresh green-to-teal shades and six warm orange-to-yellow accent colors.'
+    : isGrainSkin
       ? theme === 'dark'
-        ? 'The dark companion built from the Notion palette — ink and ultramarine grounds, action blue and pastel accents.'
-        : 'A paper-bright color skin drawn from the Notion reference — white and warm-gray fields, ink type, action blue and pastel accents.'
-      : 'A dark-first design system for calm learning products — deep indigo surfaces, clear warm feedback and just enough glow to make the next step feel close.';
+        ? 'The dark companion built from the Grain palette — charcoal ink, mint glow, action green and cool ice accents.'
+        : 'A mint-lit color skin drawn from the Grain reference — milk-white fields, graphite type, action green and cool ice accents.'
+      : isNotionSkin
+        ? theme === 'dark'
+          ? 'The dark companion built from the Notion palette — ink and ultramarine grounds, action blue and pastel accents.'
+          : 'A paper-bright color skin drawn from the Notion reference — white and warm-gray fields, ink type, action blue and pastel accents.'
+        : 'A dark-first design system for calm learning products — deep indigo surfaces, clear warm feedback and just enough glow to make the next step feel close.';
 
   return (
     <div className="fs-app">
@@ -168,7 +209,7 @@ export function App({
         <section className="fs-hero" aria-labelledby="demo-title">
           <span className="fs-hero__pill">
             <span className="fs-hero__dot" aria-hidden="true" />
-            Focus Study UI · v0.3 · {activeSkin.label}
+            Focus Study UI · v0.4 · {activeSkin.label}
           </span>
           <h1 id="demo-title" className="fs-hero__title">
             Make focus feel inviting.
@@ -186,7 +227,7 @@ export function App({
             </a>
           </div>
           <p className="demo-hero-note">
-            Three skins · semantic tokens · CSS primitives · React components · portable DSH skill
+            Four skins · semantic tokens · CSS primitives · React components · portable DSH skill
           </p>
         </section>
 
@@ -196,8 +237,8 @@ export function App({
             items={[
               { label: 'Design tokens', value: '100+' },
               { label: 'Primitives', value: '13' },
-              { label: 'Skins', value: '3' },
-              { label: 'Color modes', value: '6' },
+              { label: 'Skins', value: '4' },
+              { label: 'Color modes', value: '8' },
             ]}
           />
         </section>
@@ -205,18 +246,13 @@ export function App({
         <section id="skins" className="fs-section" aria-label="Skins">
           {sectionTitle(
             'Skins',
-            'Three skins, one study desk.',
-            'A skin swaps the color pattern — paper, ink, mint, action color, surfaces and shadows — while spacing, type and motion stay consistent. Switch here or from the top bar.',
+            'Four skins, one study desk.',
+            'A skin swaps the color pattern — paper, ink, mint, XDF green and warm orange-yellow — while spacing, type and motion stay consistent. Switch here or from the top bar.',
           )}
-          <div className="fs-grid fs-grid--3 demo-grid demo-skin-grid">
+          <div className="fs-grid fs-grid--2 demo-grid demo-skin-grid">
             {SKINS.map((item) => {
               const active = skin === item.id;
-              const swatches =
-                item.id === 'grain'
-                  ? ['#fafafa', '#ffffff', '#007a47', '#00b96c', '#ddfbef', '#c9e2f5', '#313232', '#e6e6e6']
-                  : item.id === 'notion'
-                    ? ['#ffffff', '#f6f5f4', '#0075de', '#e6f3fe', '#eadbfa', '#f64932', '#ffb110', '#03c1ba']
-                    : ['#111827', '#1f2937', '#6366f1', '#818cf8', '#34d399', '#fb7185'];
+              const meta = SKIN_CARD_META[item.id];
               return (
                 <Card
                   key={item.id}
@@ -224,28 +260,16 @@ export function App({
                 >
                   <div className="fs-card__head">
                     <div>
-                      <p className="fs-eyebrow">
-                        {item.id === 'focus'
-                          ? 'Default skin'
-                          : item.id === 'notion'
-                            ? 'Second skin · extracted palette'
-                            : 'Third skin · extracted palette'}
-                      </p>
+                      <p className="fs-eyebrow">{meta.eyebrow}</p>
                       <h3 className="fs-card__title">{item.label}</h3>
                     </div>
                     <StatusPill tone={active ? 'success' : 'neutral'}>
-                      {active
-                        ? 'Active'
-                        : item.id === 'notion'
-                          ? 'Notion palette'
-                          : item.id === 'grain'
-                            ? 'Grain palette'
-                            : 'Original palette'}
+                      {active ? 'Active' : meta.paletteName}
                     </StatusPill>
                   </div>
                   <p className="fs-card__lead">{item.description}</p>
                   <div className="demo-skin-swatches" aria-hidden="true">
-                    {swatches.map((color) => (
+                    {meta.swatches.map((color) => (
                       <span
                         key={color}
                         className="demo-skin-swatch"
@@ -293,11 +317,13 @@ export function App({
                 ))}
               </div>
               <p className="demo-note">
-                {isGrainSkin
-                  ? 'Grain Mint is the signature light mode. Toggle the theme to see Grain Night, the dark companion built from graphite ink, mint light and cool ice accents.'
-                  : isNotionSkin
-                    ? 'Notion Paper is the signature light mode. Toggle the theme to see Notion Ink, the dark companion built from the reference’s ink, ultramarine and pastel accents.'
-                    : 'The light theme is the same structure with a warm near-white stage, violet text accents and softer violet-tinted shadows.'}
+                {isXdfSkin
+                  ? 'XDF Green is the standard brand color pattern. Toggle the theme to see XDF Night, the dark companion built from the XDF green/teal and orange/yellow spectrum.'
+                  : isGrainSkin
+                    ? 'Grain Mint is the signature light mode. Toggle the theme to see Grain Night, the dark companion built from graphite ink, mint light and cool ice accents.'
+                    : isNotionSkin
+                      ? 'Notion Paper is the signature light mode. Toggle the theme to see Notion Ink, the dark companion built from the reference’s ink, ultramarine and pastel accents.'
+                      : 'The light theme is the same structure with a warm near-white stage, violet text accents and softer violet-tinted shadows.'}
               </p>
             </Card>
             <Card>
@@ -604,7 +630,7 @@ setAppearance('notion', 'light');
                 </div>
               </div>
               <div className="fs-row demo-principles__foot">
-                <StatusPill tone="neutral">Three skins</StatusPill>
+                <StatusPill tone="neutral">Four skins</StatusPill>
                 <StatusPill tone="neutral">Dark / light</StatusPill>
                 <StatusPill tone="neutral">Reduced motion</StatusPill>
               </div>

@@ -1,11 +1,11 @@
 # Focus Study UI
 
-A **three-skin study desk design system** for calm learning products.
+A **four-skin study desk design system** for calm learning products.
 
 [GitHub repository](https://github.com/zhouxinyu777/Focus-Study-UI)
 
 **Focus Study UI** is a visual language portable kit: semantic tokens, framework-agnostic CSS primitives, typed React components, a
-visual showcase and a self-contained DSH skill. Version 0.3 ships three color skins — **Focus Indigo**, **Notion** and **Grain** — each with a light and a dark mode.
+visual showcase and a self-contained DSH skill. Version 0.4 ships four color skins — **Focus Indigo**, **Notion**, **Grain** and **XDF** — each with a light and a dark mode.
 
 <p align="center">
   <img src="docs/preview-hero-focus-night.png" alt="Focus Indigo — Indigo Night" width="49%" />
@@ -22,15 +22,22 @@ visual showcase and a self-contained DSH skill. Version 0.3 ships three color sk
   <img src="docs/preview-hero-grain-night.png" alt="Grain — Grain Night" width="49%" />
 </p>
 
-<p align="center"><sub>Focus Indigo · Indigo Night / Indigo Day · Notion · Notion Paper / Notion Ink · Grain · Grain Mint / Grain Night · 1440px desktop · responsive to 390px</sub></p>
+<p align="center">
+  <img src="docs/preview-hero-xdf-green.png" alt="XDF — XDF Green" width="49%" />
+  <img src="docs/preview-hero-xdf-night.png" alt="XDF — XDF Night" width="49%" />
+</p>
+
+<p align="center"><sub>Focus Indigo · Indigo Night / Indigo Day · Notion · Notion Paper / Notion Ink · Grain · Grain Mint / Grain Night · XDF · XDF Green / XDF Night · 1440px desktop · responsive to 390px</sub></p>
 
 **Full showcase:** [Focus night](docs/preview-focus-night.png) · [Focus day](docs/preview-focus-day.png) ·
 [Notion Paper](docs/preview-notion-paper.png) · [Notion Ink](docs/preview-notion-ink.png) ·
-[Grain Mint](docs/preview-grain-mint.png) · [Grain Night](docs/preview-grain-night.png).
+[Grain Mint](docs/preview-grain-mint.png) · [Grain Night](docs/preview-grain-night.png) ·
+[XDF Green](docs/preview-xdf-green.png) · [XDF Night](docs/preview-xdf-night.png).
 
 **Mobile:** [Focus night](docs/preview-mobile-focus-night.png) · [Focus day](docs/preview-mobile-focus-day.png) ·
 [Notion Paper](docs/preview-mobile-notion-paper.png) · [Notion Ink](docs/preview-mobile-notion-ink.png) ·
-[Grain Mint](docs/preview-mobile-grain-mint.png) · [Grain Night](docs/preview-mobile-grain-night.png).
+[Grain Mint](docs/preview-mobile-grain-mint.png) · [Grain Night](docs/preview-mobile-grain-night.png) ·
+[XDF Green](docs/preview-mobile-xdf-green.png) · [XDF Night](docs/preview-mobile-xdf-night.png).
 Run `pnpm dev` for the interactive version and switch skins from the top bar.
 
 ## What's inside
@@ -38,8 +45,8 @@ Run `pnpm dev` for the interactive version and switch skins from the top bar.
 | Layer | What it gives you |
 |---|---|
 | **Design spec** | [`spec.md`](spec.md): visual thesis, tokens, components, patterns, accessibility and rebranding rules |
-| **Skin palette** | [`docs/skins.md`](docs/skins.md): the Focus Indigo / Notion / Grain skin system, both extracted source palettes and accessible mappings |
-| **Tokens** | [`src/styles/tokens.css`](src/styles/tokens.css) and generated [`tokens.json`](tokens.json); three skins, six resolved color modes and the legacy Focus map |
+| **Skin palette** | [`docs/skins.md`](docs/skins.md): the Focus Indigo / Notion / Grain / XDF skin system, all extracted source palettes and accessible mappings |
+| **Tokens** | [`src/styles/tokens.css`](src/styles/tokens.css) and generated [`tokens.json`](tokens.json); four skins, eight resolved color modes and the legacy Focus map |
 | **CSS kit** | `dist/focus-study-ui.css`: tokens + reset/base + primitives + optional signature patterns, with no framework required |
 | **React** | Typed primitives exported from `focus-study-ui`: `Brand`, `Button`, `IconButton`, `Card`, `TextField`, `Toggle`, `SegmentedControl`, `StatusPill`, `Progress`, `MetricStrip`, `Callout`, `EmptyState`, `Dialog` plus skin helpers `SKINS`, `setAppearance`, `setSkin`, `setTheme`, `getSkin`, `getTheme` |
 | **Showcase** | Interactive skin + theme reference page with every primitive and study pattern |
@@ -52,7 +59,7 @@ pnpm install
 pnpm dev
 ```
 
-`pnpm dev` starts the showcase at Vite's local URL. Use the **Focus / Notion / Grain** control and the
+`pnpm dev` starts the showcase at Vite's local URL. Use the **Focus / Notion / Grain / XDF** control and the
 sun/moon toggle in the top bar, or the Skins section, to switch the color pattern and mode.
 
 ## Use it in another project
@@ -107,13 +114,14 @@ Use the `fs-` classes from [`spec.md`](spec.md). For partial adoption, import
 
 ### Skins, themes and rebranding
 
-Three skins ship by default:
+Four skins ship by default:
 
 | Skin | Root setting | Signature theme | Light mode | Dark mode |
 |---|---|---|---|---|
 | **Focus Indigo** | default, or `data-fs-skin="focus"` | Dark | Indigo Day | Indigo Night |
 | **Notion** | `data-fs-skin="notion"` | Light | Notion Paper | Notion Ink |
 | **Grain** | `data-fs-skin="grain"` | Light | Grain Mint | Grain Night |
+| **XDF** | `data-fs-skin="xdf"` | Light | XDF Green | XDF Night |
 
 Switch both attributes with the typed helper:
 
@@ -124,6 +132,8 @@ setAppearance('notion', 'light'); // Notion Paper
 setAppearance('notion', 'dark');  // Notion Ink
 setAppearance('grain', 'light');  // Grain Mint
 setAppearance('grain', 'dark');   // Grain Night
+setAppearance('xdf', 'light');    // XDF Green
+setAppearance('xdf', 'dark');     // XDF Night
 setAppearance('focus', 'dark');   // Indigo Night (default)
 ```
 
@@ -134,13 +144,13 @@ Or set the root attributes directly:
 ```
 
 `data-theme` controls dark/light for every skin. If it is omitted, the skin's signature theme
-applies: Focus Indigo is dark; Notion and Grain are light. `data-fs-theme="light"` on a wrapper
-remains available for scoping a light section inside Focus Indigo; for Notion and Grain, set
-`data-theme` on the root.
+applies: Focus Indigo is dark; Notion, Grain and XDF are light. `data-fs-theme="light"` on a
+wrapper remains available for scoping a light section inside Focus Indigo; for Notion, Grain and
+XDF, set `data-theme` on the root.
 
 The exported `SKINS`, `SKIN_IDS`, `setSkin`, `setTheme`, `getSkin`, `getTheme` and
 `getSkinDefinition` helpers support building your own switcher. See
-[`docs/skins.md`](docs/skins.md) for the Notion and Grain source palettes, accessible
+[`docs/skins.md`](docs/skins.md) for the Notion, Grain and XDF source palettes, accessible
 derivations and complete token mappings.
 
 Override semantic tokens after import rather than rewriting component CSS:
@@ -158,6 +168,10 @@ Override semantic tokens after import rather than rewriting component CSS:
 :root[data-fs-skin='grain'] {
   --fs-accent: #006b3f;
 }
+
+:root[data-fs-skin='xdf'] {
+  --fs-accent: #00695f;
+}
 ```
 
 Keep the `--fs-on-accent` contrast and re-check the soft status backgrounds when changing
@@ -166,11 +180,11 @@ hues. The full token list is in [`tokens.json`](tokens.json) and
 
 ## The design in one glance
 
-- **Stage:** Focus Indigo uses deep navy lit by one indigo radial source; Notion uses white paper or ink black with an ultramarine glow; Grain uses milk-white with mint/ice pools or graphite black with a mint glow.
-- **Surface:** rounded panels with hairline borders and soft shadows: indigo glow in Focus, four-layer paper elevation in Notion, and quiet tile lift in Grain Mint (ink panels in Grain Night).
+- **Stage:** Focus Indigo uses deep navy lit by one indigo radial source; Notion uses white paper or ink black with an ultramarine glow; Grain uses milk-white with mint/ice pools or graphite black with a mint glow; XDF uses white with green/teal and warm yellow pools or deep pine with green and orange glows.
+- **Surface:** rounded panels with hairline borders and soft shadows: indigo glow in Focus, four-layer paper elevation in Notion, quiet tile lift in Grain Mint (ink panels in Grain Night), and green-tinted lift in XDF Green (pine gradient panels in XDF Night).
 - **Type:** confident, tightly tracked titles; compact uppercase labels; calm supporting copy.
-- **Action:** one primary per area — indigo gradient in Focus Indigo; flat action blue `#0075de` in Notion; action green `#007a47` in Grain Mint and bright green `#00b96c` with ink labels in Grain Night.
-- **Feedback:** mint / rose / yellow in Focus Indigo; teal / red / golden yellow in Notion; green / derived red / derived amber in Grain; never colour-only.
+- **Action:** one primary per area — indigo gradient in Focus Indigo; flat action blue `#0075de` in Notion; action green `#007a47` in Grain Mint and bright green `#00b96c` with ink labels in Grain Night; XDF Green `#00695f` with a teal gradient in XDF Green and bright aqua `#35b597` with dark pine labels in XDF Night.
+- **Feedback:** mint / rose / yellow in Focus Indigo; teal / red / golden yellow in Notion; green / derived red / derived amber in Grain; teal / derived rust / derived amber in XDF; never colour-only.
 - **Motion:** short fades and one-pixel lifts; reduced-motion support built in.
 - **Signature composition:** centred hero → quiet metric strip → generous cards → one clear
   next question.
@@ -180,7 +194,7 @@ hues. The full token list is in [`tokens.json`](tokens.json) and
 ```text
 Focus-Study-UI/
   spec.md                  Design specification
-  docs/skins.md            Skin system and Notion palette extraction
+  docs/skins.md            Skin system and all source palette extractions
   tokens.json              Generated semantic token map
   src/
     styles/                tokens, base, components, signature CSS
@@ -230,6 +244,9 @@ setting**. The skill reads that setting and applies the matching token contract.
 3. Set the project default on the root element in `index.html` or the SSR root layout:
 
    ```html
+   <!-- XDF Green -->
+   <html lang="en" data-fs-skin="xdf" data-theme="light">
+
    <!-- Grain Mint -->
    <html lang="en" data-fs-skin="grain" data-theme="light">
 
@@ -249,7 +266,7 @@ setting**. The skill reads that setting and applies the matching token contract.
    ```
 
    Use `data-fs-skin` for the skin and `data-theme` for light/dark. Put both on the same root
-   element. Notion's and Grain's signature themes are light; their dark companions are
+   element. Notion, Grain and XDF have light signature themes; their dark companions are
    `data-theme="dark"`.
 
 4. Tell the agent which skin to build with, for example:
@@ -263,9 +280,14 @@ setting**. The skill reads that setting and applies the matching token contract.
    > Use the focus-study-ui skill with the Notion skin. Default to Notion Paper and expose a
    > light/dark switch using `setAppearance`.
 
+   Or:
+
+   > Use the focus-study-ui skill with the XDF skin. Default to XDF Green; use XDF's orange and
+   > yellow swatches only through semantic accent/feedback tokens, not raw text colors.
+
    The skill will read the full skin guide in its `references/skins.md` (the repository copy is
    [`docs/skins.md`](docs/skins.md)) and apply the named skin. The built-in IDs are `focus`,
-   `notion` and `grain`.
+   `notion`, `grain` and `xdf`.
 
 ## Development
 
@@ -288,7 +310,7 @@ Build artifacts:
 
 ## Status and scope
 
-Version **0.3.0** ships a three-skin color system: 3 skins, 6 resolved color modes, 101 base
+Version **0.4.0** ships a four-skin color system: 4 skins, 8 resolved color modes, 101 base
 tokens, 13 React primitives, CSS primitives, signature study patterns, a showcase and a portable
 skill. The package is intentionally private and unlicensed until the owner chooses publishing
 terms.
