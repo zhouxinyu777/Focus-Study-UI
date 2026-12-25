@@ -42,13 +42,14 @@
 }
 
 .fs-btn--primary {
-  border-color: rgba(165, 180, 252, 0.28);
+  border-color: var(--fs-accent-border);
   background: var(--fs-accent-gradient);
   box-shadow: var(--fs-shadow-glow);
   color: var(--fs-on-accent);
 }
 
 .fs-btn--primary:hover:not(:disabled) {
+  background: var(--fs-accent-gradient-hover);
   box-shadow: var(--fs-shadow-glow-hover);
 }
 
@@ -170,7 +171,7 @@
 .fs-card--interactive:hover {
   transform: translateY(-2px);
   border-color: var(--fs-line-indigo);
-  box-shadow: var(--fs-shadow-card), 0 20px 50px -30px rgba(99, 102, 241, 0.45);
+  box-shadow: var(--fs-shadow-card-hover);
 }
 
 .fs-card__head {
@@ -550,18 +551,18 @@
   height: 100%;
   border-radius: inherit;
   background: var(--fs-accent-gradient);
-  box-shadow: 0 0 14px rgba(99, 102, 241, 0.45);
+  box-shadow: var(--fs-progress-glow);
   transition: width var(--fs-duration-medium) var(--fs-ease-out);
 }
 
 .fs-progress--success .fs-progress__fill {
   background: var(--fs-success);
-  box-shadow: 0 0 14px rgba(52, 211, 153, 0.32);
+  box-shadow: var(--fs-progress-success-glow);
 }
 
 .fs-progress--danger .fs-progress__fill {
   background: var(--fs-danger);
-  box-shadow: 0 0 14px rgba(251, 113, 133, 0.28);
+  box-shadow: var(--fs-progress-danger-glow);
 }
 
 /* ---------- Callout ---------- */

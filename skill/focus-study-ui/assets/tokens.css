@@ -1,4 +1,7 @@
-/* Focus Study UI — semantic tokens. Dark is the default; light is an opt-in palette. */
+/* Focus Study UI — semantic tokens and skins.
+   Default skin: Focus Indigo (dark first; light via data-theme="light").
+   Second skin: Notion (root-level opt-in via data-fs-skin="notion").
+   Shared type, spacing, radii and motion stay constant across skins. */
 :root {
   color-scheme: dark;
 
@@ -56,7 +59,7 @@
   --fs-z-menu: 60;
   --fs-z-dialog: 100;
 
-  /* Theme: dark */
+  /* Skin: Focus Indigo — dark (Indigo Night) */
   --fs-bg: #111827;
   --fs-bg-deep: #0c1322;
   --fs-panel: #1f2937;
@@ -75,6 +78,7 @@
   --fs-accent-4: #c7d2fe;
   --fs-accent-deep: #312e81;
   --fs-on-accent: #ffffff;
+  --fs-accent-border: rgba(165, 180, 252, 0.28);
   --fs-success: #34d399;
   --fs-danger: #fb7185;
   --fs-warning: #fbbf24;
@@ -104,15 +108,23 @@
   --fs-ghost-hover: rgba(99, 102, 241, 0.12);
   --fs-track-bg: rgba(148, 163, 184, 0.14);
   --fs-accent-gradient: linear-gradient(135deg, #6e70f6, #5b5ee8);
+  --fs-accent-gradient-hover: linear-gradient(135deg, #6e70f6, #5b5ee8);
   --fs-brand-gradient: linear-gradient(90deg, #7b84ff 0%, #a5b4fc 100%);
   --fs-backdrop: rgba(5, 8, 18, 0.62);
   --fs-shadow-card: 0 20px 44px -28px rgba(0, 0, 0, 0.8);
+  --fs-shadow-card-hover: 0 20px 44px -28px rgba(0, 0, 0, 0.85),
+    0 20px 50px -30px rgba(99, 102, 241, 0.45);
   --fs-shadow-float: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
   --fs-shadow-toolbar: 0 16px 36px -20px rgba(0, 0, 0, 0.7);
   --fs-shadow-glow: 0 12px 28px -10px rgba(99, 102, 241, 0.85);
   --fs-shadow-glow-hover: 0 16px 34px -10px rgba(99, 102, 241, 0.95);
+  --fs-progress-glow: 0 0 14px rgba(99, 102, 241, 0.45);
+  --fs-progress-success-glow: 0 0 14px rgba(52, 211, 153, 0.32);
+  --fs-progress-danger-glow: 0 0 14px rgba(251, 113, 133, 0.28);
+  --fs-hero-dot-glow: 0 0 12px var(--fs-accent-2);
 }
 
+/* Skin: Focus Indigo — light (Indigo Day) */
 :root[data-theme='light'],
 [data-fs-theme='light'] {
   color-scheme: light;
@@ -134,6 +146,7 @@
   --fs-accent-3: #4f46e5;
   --fs-accent-4: #4338ca;
   --fs-accent-deep: #eef2ff;
+  --fs-accent-border: rgba(165, 180, 252, 0.28);
   --fs-success: #059669;
   --fs-danger: #e11d48;
   --fs-warning: #b45309;
@@ -162,12 +175,157 @@
   --fs-ghost-hover: rgba(99, 102, 241, 0.1);
   --fs-track-bg: rgba(99, 102, 241, 0.12);
   --fs-accent-gradient: linear-gradient(135deg, #6366f1, #4f46e5);
+  --fs-accent-gradient-hover: linear-gradient(135deg, #6366f1, #4f46e5);
   --fs-brand-gradient: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
   --fs-backdrop: rgba(30, 27, 75, 0.28);
   --fs-shadow-card: 0 20px 44px -30px rgba(67, 56, 202, 0.22);
+  --fs-shadow-card-hover: 0 20px 44px -30px rgba(67, 56, 202, 0.22),
+    0 20px 50px -30px rgba(99, 102, 241, 0.45);
   --fs-shadow-float: 0 22px 48px -22px rgba(67, 56, 202, 0.24);
   --fs-shadow-toolbar: 0 16px 36px -22px rgba(67, 56, 202, 0.25);
   --fs-shadow-glow: 0 12px 28px -10px rgba(99, 102, 241, 0.42);
   --fs-shadow-glow-hover: 0 16px 34px -10px rgba(99, 102, 241, 0.5);
+  --fs-progress-glow: 0 0 14px rgba(99, 102, 241, 0.45);
+  --fs-progress-success-glow: 0 0 14px rgba(52, 211, 153, 0.32);
+  --fs-progress-danger-glow: 0 0 14px rgba(251, 113, 133, 0.28);
+  --fs-hero-dot-glow: 0 0 12px var(--fs-accent-2);
   --fs-focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.22);
+}
+
+/* Skin: Notion — light (Notion Paper). This is the second palette, extracted from
+   the Notion design reference: white/warm-gray paper, ink text, action blue and pastel accents. */
+:root[data-fs-skin='notion'] {
+  color-scheme: light;
+
+  --fs-bg: #ffffff;
+  --fs-bg-deep: #f6f5f4;
+  --fs-panel: #ffffff;
+  --fs-panel-soft: #f6f5f4;
+  --fs-panel-raised: #ffffff;
+  --fs-line: #e6e6e6;
+  --fs-line-strong: rgba(0, 0, 0, 0.16);
+  --fs-line-indigo: rgba(0, 117, 222, 0.3);
+  --fs-text: #1a1a1a;
+  --fs-text-strong: #0d0d0d;
+  --fs-muted: #6e6e6e;
+  --fs-dim: #757575;
+  --fs-accent: #0075de;
+  --fs-accent-2: #0075de;
+  --fs-accent-3: #005bab;
+  --fs-accent-4: #0075de;
+  --fs-accent-deep: #eadbfa;
+  --fs-on-accent: #ffffff;
+  --fs-accent-border: transparent;
+  --fs-success: #007c78;
+  --fs-danger: #cf2b14;
+  --fs-warning: #8c5b00;
+  --fs-success-soft: #ddfcfa;
+  --fs-success-line: rgba(3, 193, 186, 0.5);
+  --fs-danger-soft: #fff0ed;
+  --fs-danger-line: rgba(246, 73, 50, 0.38);
+  --fs-warning-soft: #fff3d6;
+  --fs-warning-line: rgba(255, 177, 16, 0.5);
+  --fs-info-soft: #e6f3fe;
+  --fs-info-line: rgba(0, 117, 222, 0.3);
+
+  --fs-body-bg: #ffffff;
+  --fs-card-bg: #f9f9f8;
+  --fs-card-bg-soft: #f6f5f4;
+  --fs-toolbar-bg: #ffffff;
+  --fs-toolbar-line: #e6e6e6;
+  --fs-control-bg: #ffffff;
+  --fs-control-bg-hover: #f6f5f4;
+  --fs-button-muted-bg: #e6f3fe;
+  --fs-button-muted-bg-hover: #d8edfd;
+  --fs-button-muted-text: #005bab;
+  --fs-ghost-bg: #ffffff;
+  --fs-ghost-hover: rgba(0, 0, 0, 0.05);
+  --fs-track-bg: rgba(0, 0, 0, 0.08);
+  --fs-accent-gradient: linear-gradient(135deg, #0075de, #0075de);
+  --fs-accent-gradient-hover: #005bab;
+  --fs-brand-gradient: linear-gradient(90deg, #0075de 0%, #005bab 100%);
+  --fs-backdrop: rgba(0, 0, 0, 0.28);
+  --fs-shadow-card: 0 0.2px 1px 0 rgba(0, 0, 0, 0.01), 0 0.8px 2.9px 0 rgba(0, 0, 0, 0.02),
+    0 2px 7.8px 0 rgba(0, 0, 0, 0.027), 0 4px 18px 0 rgba(0, 0, 0, 0.04);
+  --fs-shadow-card-hover: 0 0.2px 1px 0 rgba(0, 0, 0, 0.01),
+    0 0.8px 2.9px 0 rgba(0, 0, 0, 0.02), 0 2px 7.8px 0 rgba(0, 0, 0, 0.027),
+    0 4px 18px 0 rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 117, 222, 0.12);
+  --fs-shadow-float: 0 0.2px 1px 0 rgba(0, 0, 0, 0.01), 0 0.8px 2.9px 0 rgba(0, 0, 0, 0.02),
+    0 2px 7.8px 0 rgba(0, 0, 0, 0.027), 0 4px 18px 0 rgba(0, 0, 0, 0.04);
+  --fs-shadow-toolbar: 0 0.8px 2.9px 0 rgba(0, 0, 0, 0.02), 0 4px 18px 0 rgba(0, 0, 0, 0.04);
+  --fs-shadow-glow: none;
+  --fs-shadow-glow-hover: none;
+  --fs-progress-glow: none;
+  --fs-progress-success-glow: none;
+  --fs-progress-danger-glow: none;
+  --fs-hero-dot-glow: none;
+  --fs-focus-ring: 0 0 0 3px rgba(0, 117, 222, 0.28);
+}
+
+/* Skin: Notion — dark (Notion Ink). Built from the reference's ink/black neutrals,
+   action blue and its pastel proof/tile accents. */
+:root[data-fs-skin='notion'][data-theme='dark'] {
+  color-scheme: dark;
+
+  --fs-bg: #0d0d0d;
+  --fs-bg-deep: #000000;
+  --fs-panel: #1a1a1a;
+  --fs-panel-soft: #141414;
+  --fs-panel-raised: #242424;
+  --fs-line: rgba(255, 255, 255, 0.12);
+  --fs-line-strong: rgba(255, 255, 255, 0.22);
+  --fs-line-indigo: rgba(9, 127, 232, 0.45);
+  --fs-text: #f9f9f8;
+  --fs-text-strong: #ffffff;
+  --fs-muted: #b3b3b3;
+  --fs-dim: #8c8c8c;
+  --fs-accent: #0075de;
+  --fs-accent-2: #097fe8;
+  --fs-accent-3: #e6f3fe;
+  --fs-accent-4: #ffffff;
+  --fs-accent-deep: #005bab;
+  --fs-on-accent: #ffffff;
+  --fs-accent-border: transparent;
+  --fs-success: #03c1ba;
+  --fs-danger: #f64932;
+  --fs-warning: #ffb110;
+  --fs-success-soft: rgba(3, 193, 186, 0.12);
+  --fs-success-line: rgba(3, 193, 186, 0.36);
+  --fs-danger-soft: rgba(246, 73, 50, 0.14);
+  --fs-danger-line: rgba(246, 73, 50, 0.36);
+  --fs-warning-soft: rgba(255, 177, 16, 0.12);
+  --fs-warning-line: rgba(255, 177, 16, 0.32);
+  --fs-info-soft: rgba(0, 117, 222, 0.2);
+  --fs-info-line: rgba(9, 127, 232, 0.45);
+
+  --fs-body-bg: radial-gradient(900px 420px at 50% -8%, rgba(19, 19, 186, 0.42), transparent 68%),
+    radial-gradient(760px 420px at 102% 65%, rgba(0, 117, 222, 0.14), transparent 70%), var(--fs-bg);
+  --fs-card-bg: linear-gradient(180deg, #1a1a1a, #141414);
+  --fs-card-bg-soft: #141414;
+  --fs-toolbar-bg: rgba(13, 13, 13, 0.84);
+  --fs-toolbar-line: rgba(255, 255, 255, 0.1);
+  --fs-control-bg: #1a1a1a;
+  --fs-control-bg-hover: #242424;
+  --fs-button-muted-bg: rgba(0, 117, 222, 0.2);
+  --fs-button-muted-bg-hover: rgba(0, 117, 222, 0.3);
+  --fs-button-muted-text: #e6f3fe;
+  --fs-ghost-bg: rgba(26, 26, 26, 0.6);
+  --fs-ghost-hover: rgba(255, 255, 255, 0.08);
+  --fs-track-bg: rgba(255, 255, 255, 0.1);
+  --fs-accent-gradient: linear-gradient(135deg, #0075de, #0075de);
+  --fs-accent-gradient-hover: #005bab;
+  --fs-brand-gradient: linear-gradient(90deg, #097fe8 0%, #e6f3fe 100%);
+  --fs-backdrop: rgba(0, 0, 0, 0.65);
+  --fs-shadow-card: 0 20px 44px -28px rgba(0, 0, 0, 0.85);
+  --fs-shadow-card-hover: 0 20px 44px -28px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(0, 117, 222, 0.24);
+  --fs-shadow-float: 0 24px 60px -20px rgba(0, 0, 0, 0.9);
+  --fs-shadow-toolbar: 0 16px 36px -20px rgba(0, 0, 0, 0.7);
+  --fs-shadow-glow: none;
+  --fs-shadow-glow-hover: none;
+  --fs-progress-glow: none;
+  --fs-progress-success-glow: none;
+  --fs-progress-danger-glow: none;
+  --fs-hero-dot-glow: none;
+  --fs-focus-ring: 0 0 0 3px rgba(9, 127, 232, 0.42);
 }

@@ -1,12 +1,12 @@
 # Focus Study UI — Design Specification
 
-**Version:** 0.1.0
+**Version:** 0.2.0
 
-**Status:** v1 reference kit for dark/light study products
+**Status:** v0.2 reference kit with two color skins and four color modes
 
 **Prefix:** `fs`
 
-Focus Study UI is a dark-first, indigo-lit "study desk" design system. It is deliberately
+Focus Study UI is a study desk design system with two color skins. It is deliberately
 portable: semantic CSS variables carry the look, plain CSS classes implement the interface, and
 a small React layer exposes the same primitives with typed props and accessible defaults.
 
@@ -26,6 +26,15 @@ a small React layer exposes the same primitives with typed props and accessible 
 The light theme keeps the same geometry and rhythm, moving to a warm near-white stage with
 violet-tinted shadows and dark slate text.
 
+Version 0.2 adds a second color skin:
+
+- **Focus Indigo (default):** Indigo Night (dark) and Indigo Day (light).
+- **Notion:** Notion Paper (light) and Notion Ink (dark companion), extracted from the supplied
+  *Notion — work with a wink* design reference.
+
+A skin only swaps color, surface, shadow and gradient tokens. Type, spacing, radii, motion and
+component structure stay identical.
+
 ### Principles
 
 1. **One next thing.** Each study step gets a clear focal action; supporting detail steps back.
@@ -43,13 +52,35 @@ violet-tinted shadows and dark slate text.
 Tokens use the `--fs-` prefix and are defined in `src/styles/tokens.css` (built to
 `dist/styles/tokens.css`). `tokens.json` is generated from that file.
 
-- Dark is the default on `:root`.
-- Light is an override on `:root[data-theme='light']` or any element with
-  `[data-fs-theme='light']`.
+| Skin | Root attribute | Signature theme | Light mode | Dark mode |
+|---|---|---|---|---|
+| **Focus Indigo** | default, or `data-fs-skin="focus"` | Dark | Indigo Day | Indigo Night |
+| **Notion** | `data-fs-skin="notion"` | Light | Notion Paper | Notion Ink |
+
+- Focus Indigo is the default palette on `:root`. `data-theme="light"` on the root selects
+  Indigo Day.
+- Notion is opt-in on the root with `data-fs-skin="notion"`. Its default is Notion Paper;
+  `data-theme="dark"` selects Notion Ink.
+- `data-fs-theme="light"` on a wrapper remains available for scoping light sections in the
+  default Focus Indigo skin. For Notion, set `data-theme` on the root.
 - Consumers should override semantic tokens after import rather than rewriting component CSS.
 - Component CSS must not introduce a new palette outside token definitions.
 
-### Core colour tokens
+```ts
+// one call from the typed React surface
+setAppearance('notion', 'light');
+
+// or the equivalent root attributes
+document.documentElement.dataset.fsSkin = 'notion';
+document.documentElement.dataset.theme = 'light';
+```
+
+`tokens.json` keeps the original `themes.dark` / `themes.light` Focus Indigo data and adds
+`skins.<skin>.themes.<mode>.tokens` as complete resolved maps. `skins.notion.sourcePalette`
+records the extracted Notion source colors. The full extraction and mapping live in
+[`docs/skins.md`](docs/skins.md).
+
+### Focus Indigo core colour tokens
 
 | Semantic token | Dark | Light | Use |
 |---|---|---|---|
@@ -77,6 +108,39 @@ Tokens use the `--fs-` prefix and are defined in `src/styles/tokens.css` (built 
 Additional semantic tokens cover soft/line status variants, body background, card gradients,
 control fills, toolbar glass, accent/brand gradients, shadows and focus rings. Use
 `tokens.json` or `src/styles/tokens.css` as the complete list.
+
+### Notion core colour mapping
+
+| Semantic token | Notion Paper | Notion Ink | Use |
+|---|---|---|---|
+| `--fs-bg` | `#ffffff` | `#0d0d0d` | Page stage |
+| `--fs-bg-deep` | `#f6f5f4` | `#000000` | Code, deep wells |
+| `--fs-panel` | `#ffffff` | `#1a1a1a` | Dialog and control fills |
+| `--fs-panel-soft` | `#f6f5f4` | `#141414` | Secondary surfaces |
+| `--fs-line` | `#e6e6e6` | `rgba(255,255,255,.12)` | Borders and separators |
+| `--fs-text` | `#1a1a1a` | `#f9f9f8` | Body copy |
+| `--fs-text-strong` | `#0d0d0d` | `#ffffff` | Headings and values |
+| `--fs-muted` | `#6e6e6e` | `#b3b3b3` | Supporting copy |
+| `--fs-accent` | `#0075de` | `#0075de` | Primary action blue |
+| `--fs-accent-2` | `#0075de` | `#097fe8` | Secondary accent / glow |
+| `--fs-accent-3` | `#005bab` | `#e6f3fe` | Accent text and labels |
+| `--fs-accent-deep` | `#eadbfa` | `#005bab` | Soft accent field / deep action |
+| `--fs-success` | `#007c78` | `#03c1ba` | Correct, on track |
+| `--fs-danger` | `#cf2b14` | `#f64932` | Error, destructive |
+| `--fs-warning` | `#8c5b00` | `#ffb110` | Caution |
+| `--fs-info-soft` | `#e6f3fe` | `rgba(0,117,222,.2)` | Info surfaces and secondary action fill |
+
+Notion Paper's success/danger/warning text shades are slightly darkened from the source pastel
+accents for AA contrast; raw source values, lavender, portrait/tile accents and the accessible
+derivation notes are in [`docs/skins.md`](docs/skins.md). The token map also exposes the final
+values for both modes under `skins.notion`.
+
+### Skin-sensitive extension tokens
+
+0.2 adds `--fs-accent-border`, `--fs-accent-gradient-hover`, `--fs-shadow-card-hover`,
+`--fs-progress-glow`, `--fs-progress-success-glow`, `--fs-progress-danger-glow` and
+`--fs-hero-dot-glow`. These remove hard-coded indigo colors from the component layer so the
+Notion skin can use flat fills and paper shadows instead.
 
 ### Typography
 
@@ -127,7 +191,8 @@ classes and add no visual state of their own.
 Variants: `primary`, `muted`, `ghost`, `danger`. Sizes: `sm`, `md`, `lg`. Modifiers:
 `block`, `icon`, loading spinner.
 
-- Primary uses the indigo gradient and glow.
+- Primary uses the active skin's accent gradient and glow. Focus Indigo uses an indigo gradient
+  with glow; Notion uses flat action blue with no glow.
 - Muted is a solid low-emphasis fill.
 - Ghost is glassy with a hairline border.
 - Danger uses the soft rose fill with danger text.
@@ -138,9 +203,10 @@ React: `<Button variant="ghost">…</Button>`, `<IconButton label="Close">…</I
 
 ### Card — `.fs-card`
 
-The default panel is a soft vertical gradient with a hairline border, `18px` radius and a
-card shadow. Modifiers: `soft`, `flat`, `interactive`. The interactive modifier adds a
-2px lift on hover.
+The default panel uses the active skin's surface and shadow: Focus Indigo uses a soft vertical
+gradient with glow; Notion uses `#f9f9f8` paper panels with four-layer paper elevation (Paper)
+or ink gradient panels (Ink). Modifiers: `soft`, `flat`, `interactive`. The interactive
+modifier adds a 2px lift on hover.
 
 Use `.fs-card__head`, `.fs-card__title`, `.fs-card__meta` and `.fs-card__lead` for the standard
 header rhythm.
@@ -169,8 +235,8 @@ review counts and quiet metadata.
 
 ### Progress — `.fs-progress`
 
-Accessible `role="progressbar"` with min/max/now/value-text. The track is a pill; the fill is
-indigo gradient by default, with `success` and `danger` tones for result states.
+Accessible `role="progressbar"` with min/max/now/value-text. The track is a pill; the fill uses
+the skin's accent, with `success` and `danger` tones for result states.
 
 ### Metric strip — `.fs-metrics`
 
@@ -195,7 +261,7 @@ the floating shadow come from tokens.
 
 ### Top bar and brand — `.fs-topbar`, `.fs-toolbar`, `.fs-brand`
 
-Brand: a rounded-square indigo mark, white spark and gradient wordmark. Top bar: brand left,
+Brand: a rounded-square accent mark, white spark and gradient wordmark. Top bar: brand left,
 glassy navigation centre, actions right; wraps at 840px. The `Brand` React component accepts
 `name` and a custom `mark`.
 
@@ -241,7 +307,7 @@ an error.
 ## 6. Accessibility
 
 - Use native buttons, inputs and dialog; keep the `fs` React props controlled.
-- All interactive controls need visible focus; the default uses the indigo focus ring.
+- All interactive controls need visible focus; the default uses the active skin's focus ring.
 - Icon-only controls require an explicit accessible name (`IconButton.label`).
 - Switch roles use `aria-checked`; segmented options use `aria-pressed`.
 - Error text is rendered in a live alert region; optional hint/error copy is linked with
@@ -249,15 +315,16 @@ an error.
 - Progress exposes `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext`.
 - Honor `prefers-reduced-motion`; the base layer removes transforms/animations.
 - Do not encode state in colour alone: pair colour with text, an icon or `aria-pressed`.
-- Check contrast after changing theme tokens. Text on the primary indigo gradient uses white;
+- Check contrast after changing skin or theme tokens. Text on a primary fill uses white;
   body text and muted copy should remain at accessible contrast.
-- Test at 390px and 1440px with both themes.
+- Test at 390px and 1440px in all four color modes (Focus night/day, Notion Paper/Ink).
 
 ---
 
 ## 7. Customising and rebranding
 
-Override semantic tokens; do not edit component selectors:
+Switch skins with the root attributes or `setAppearance`; override semantic tokens after import
+rather than editing component selectors:
 
 ```css
 :root {
@@ -266,21 +333,40 @@ Override semantic tokens; do not edit component selectors:
   --fs-accent-gradient: linear-gradient(135deg, #8b5cf6, #6d28d9);
   --fs-radius-xl: 20px;
 }
+
+:root[data-fs-skin='notion'] {
+  --fs-accent: #0b73d9;
+}
 ```
 
-For a light-only or nested theme, set `data-fs-theme="light"` on a wrapper. Keep the
-`--fs-on-accent` contrast and re-check status soft/line tokens when changing hues.
+A third skin is a new block that supplies the same semantic color contract:
+
+```css
+:root[data-fs-skin='ocean'] {
+  color-scheme: light;
+  --fs-bg: #f4fbff;
+  --fs-panel: #ffffff;
+  --fs-text: #102a38;
+  --fs-accent: #0077a8;
+  /* define the rest of the semantic color tokens here */
+}
+```
+
+Keep the `--fs-on-accent` contrast and re-check status soft/line tokens when changing hues.
+For a scoped light section in the default Focus Indigo skin, `data-fs-theme="light"` still
+works; Notion uses the root `data-theme` attribute.
 
 ---
 
 ## 8. Verification
 
-- `pnpm test` covers the React primitives with Vitest and Testing Library.
+- `pnpm test` covers the React primitives and skin helpers with Vitest and Testing Library.
 - `pnpm typecheck` covers the React surface, the demo and configs.
 - `pnpm build` emits the typed React library, a standalone CSS bundle and `tokens.json`, then
   builds the showcase into `site/`.
-- The showcase is the visual reference for dark/light, desktop/mobile and interactive states.
+- The showcase is the visual reference for both skins, all four color modes, desktop/mobile
+  layouts and interactive states.
 
-This v1 keeps the design system intentionally small. Add new primitives only when the same
+This release keeps the design system intentionally small. Add new primitives only when the same
 pattern is needed in at least two product screens, and add new tokens before adding one-off
 colours.

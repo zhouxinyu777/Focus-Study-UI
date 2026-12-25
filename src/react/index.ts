@@ -24,3 +24,17 @@ export { TextField } from './TextField';
 export type { TextFieldProps } from './TextField';
 export { Toggle } from './Toggle';
 export type { ToggleProps } from './Toggle';
+export {
+  APPEARANCE_THEMES,
+  DEFAULT_SKIN,
+  SKIN_IDS,
+  SKINS,
+  getSkin,
+  getSkinDefinition,
+  getTheme,
+  isSkinId,
+  setAppearance,
+  setSkin,
+  setTheme,
+} from './skins';
+export type { AppearanceTheme, SkinDefinition, SkinId } from './skins';

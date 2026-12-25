@@ -28,7 +28,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--fs-accent-2);
-  box-shadow: 0 0 12px var(--fs-accent-2);
+  box-shadow: var(--fs-hero-dot-glow);
 }
 
 .fs-hero__title {

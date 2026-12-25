@@ -41,24 +41,101 @@ function declarations(block) {
   return result;
 }
 
-const darkBlock = blockOf(tokensSource, /:root\s*\{([\s\S]*?)\n\}/);
-const lightBlock = blockOf(
-  tokensSource,
-  /:root\[data-theme='light'\],\s*\[data-fs-theme='light'\]\s*\{([\s\S]*?)\n\}/,
+const baseTokens = declarations(blockOf(tokensSource, /:root\s*\{([\s\S]*?)\n\}/));
+const focusLightOverrides = declarations(
+  blockOf(
+    tokensSource,
+    /:root\[data-theme='light'\],\s*\[data-fs-theme='light'\]\s*\{([\s\S]*?)\n\}/,
+  ),
 );
-const darkTokens = declarations(darkBlock);
-const lightTokens = declarations(lightBlock);
+const notionLightOverrides = declarations(
+  blockOf(tokensSource, /:root\[data-fs-skin='notion'\]\s*\{([\s\S]*?)\n\}/),
+);
+const notionDarkOverrides = declarations(
+  blockOf(
+    tokensSource,
+    /:root\[data-fs-skin='notion'\]\[data-theme='dark'\]\s*\{([\s\S]*?)\n\}/,
+  ),
+);
+
+function resolved(overrides = {}) {
+  return { ...baseTokens, ...overrides };
+}
+
+// The Notion palette is transcribed from the supplied "Notion — work with a wink" design
+// reference. Some text shades are derived slightly darker for readable contrast on paper.
+const notionSourcePalette = {
+  action: '#0075de',
+  actionSoft: '#e6f3fe',
+  actionDeep: '#005bab',
+  lavender: '#eadbfa',
+  portraitRed: '#f64932',
+  portraitRedDeep: '#e32d14',
+  portraitBlue: '#097fe8',
+  portraitYellow: '#ffb110',
+  portraitYellowDeep: '#e89d01',
+  white: '#ffffff',
+  panel: '#f9f9f8',
+  warmGray: '#f6f5f4',
+  hairline: '#e6e6e6',
+  contextGray: '#757575',
+  readingInk: '#1a1a1a',
+  headlineInk: '#0d0d0d',
+  black: '#000000',
+  pricingWash: '#f2f9ff',
+  technicalBlue: '#1313ba',
+  technicalPaper: '#f6f6fc',
+  technicalMuted: '#6363d1',
+  codeMuted: '#7171a8',
+  technicalEdge: '#e8e8f8',
+  tileMint: '#ddfcfa',
+  tileTeal: '#03c1ba',
+  tilePeach: '#ffe9d3',
+  tileOrange: '#ff6522',
+  tilePurple: '#f7e5ff',
+  tileViolet: '#a361ff',
+};
 
 const tokenJson = {
   name: 'Focus Study UI',
   description:
-    'A dark-first, indigo-lit study desk design system. Dark includes the shared base and dark palette; light contains the light overrides.',
+    'A study desk design system with two color skins. Focus Indigo is dark-first with a light mode; Notion Paper is light-first with a dark Notion Ink mode. Shared type, spacing, radii and motion stay constant across skins.',
   version: packageJson.version,
   prefix: 'fs',
   source: 'src/styles/tokens.css',
+  defaultSkin: 'focus',
+  defaultTheme: 'dark',
+  skinAttribute: 'data-fs-skin',
+  themeAttribute: 'data-theme',
+  skins: {
+    focus: {
+      label: 'Focus Indigo',
+      description:
+        'The original dark-first indigo study desk: deep navy surfaces, indigo glow and quiet rounded depth.',
+      defaultTheme: 'dark',
+      themes: {
+        dark: { label: 'Indigo Night', tokens: resolved() },
+        light: { label: 'Indigo Day', tokens: resolved(focusLightOverrides) },
+      },
+    },
+    notion: {
+      label: 'Notion',
+      description:
+        'A paper-bright color skin extracted from the Notion design reference: white and warm-gray fields, ink type, action blue, lavender and saturated portrait/tile accents.',
+      defaultTheme: 'light',
+      sourceDocument: 'Notion — work with a wink',
+      sourcePalette: notionSourcePalette,
+      themes: {
+        dark: { label: 'Notion Ink', tokens: resolved(notionDarkOverrides) },
+        light: { label: 'Notion Paper', tokens: resolved(notionLightOverrides) },
+      },
+    },
+  },
+  // Kept for consumers of the original token map. These are Focus Indigo's dark base and
+  // light overrides; use `skins` for complete resolved maps of every skin/theme pair.
   themes: {
-    dark: darkTokens,
-    light: lightTokens,
+    dark: baseTokens,
+    light: focusLightOverrides,
   },
 };
 
@@ -67,5 +144,5 @@ writeFileSync(join(root, 'tokens.json'), tokenText, 'utf8');
 writeFileSync(join(dist, 'tokens.json'), tokenText, 'utf8');
 
 console.log(
-  `[focus-study-ui] CSS bundle: ${layeredFiles.join(', ')} -> dist/focus-study-ui.css (${standalone.length} chars); tokens.json (${Object.keys(darkTokens).length} dark / ${Object.keys(lightTokens).length} light tokens)`,
+  `[focus-study-ui] CSS bundle: ${layeredFiles.join(', ')} -> dist/focus-study-ui.css (${standalone.length} chars); tokens.json (${Object.keys(baseTokens).length} base tokens; ${Object.keys(notionLightOverrides).length} notion light overrides; ${Object.keys(notionDarkOverrides).length} notion dark overrides)`,
 );

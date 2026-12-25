@@ -1,21 +1,32 @@
 import { useState } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  APPEARANCE_THEMES,
   Brand,
   Button,
   Callout,
   Card,
+  DEFAULT_SKIN,
   Dialog,
   EmptyState,
   IconButton,
   MetricStrip,
   Progress,
+  SKIN_IDS,
+  SKINS,
   SegmentedControl,
   StatusPill,
   TextField,
   Toggle,
+  getSkin,
+  getSkinDefinition,
+  getTheme,
+  isSkinId,
+  setAppearance,
+  setSkin,
+  setTheme,
 } from '..';
 
 describe('Focus Study UI primitives', () => {
@@ -191,5 +202,55 @@ describe('Focus Study UI primitives', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: 'Close dialog' }));
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+});
+
+describe('Focus Study UI skins', () => {
+  afterEach(() => {
+    delete document.documentElement.dataset.fsSkin;
+    delete document.documentElement.dataset.theme;
+  });
+
+  it('publishes both skin families and their signature themes', () => {
+    expect(SKIN_IDS).toEqual(['focus', 'notion']);
+    expect(APPEARANCE_THEMES).toEqual(['dark', 'light']);
+    expect(SKINS.map((skin) => skin.id)).toEqual(['focus', 'notion']);
+    expect(getSkinDefinition('focus')).toMatchObject({
+      label: 'Focus Indigo',
+      defaultTheme: 'dark',
+      themes: { dark: 'Indigo Night', light: 'Indigo Day' },
+    });
+    expect(getSkinDefinition('notion')).toMatchObject({
+      label: 'Notion',
+      defaultTheme: 'light',
+      themes: { dark: 'Notion Ink', light: 'Notion Paper' },
+    });
+  });
+
+  it('sets and reads a skin and theme together', () => {
+    setAppearance('notion', 'dark');
+    expect(document.documentElement.dataset.fsSkin).toBe('notion');
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(getSkin()).toBe('notion');
+    expect(getTheme()).toBe('dark');
+  });
+
+  it('falls back to the signature theme when only a skin is set', () => {
+    setSkin('notion');
+    expect(getSkin()).toBe('notion');
+    expect(getTheme()).toBe('light');
+
+    setTheme('dark');
+    expect(getTheme()).toBe('dark');
+  });
+
+  it('treats unknown skin values as the default skin', () => {
+    expect(isSkinId('notion')).toBe(true);
+    expect(isSkinId('other')).toBe(false);
+
+    const customRoot = document.createElement('div');
+    customRoot.dataset.fsSkin = 'unknown';
+    expect(getSkin(customRoot)).toBe(DEFAULT_SKIN);
+    expect(getTheme(customRoot)).toBe('dark');
   });
 });

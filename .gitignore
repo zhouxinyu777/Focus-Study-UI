@@ -9,3 +9,4 @@ site/
 !.env.example
 .agents/
 skills-lock.json
+.*.tmpdir/

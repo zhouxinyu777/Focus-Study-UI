@@ -19,6 +19,60 @@
   align-items: start;
 }
 
+/* Skin switcher and palette cards */
+.demo-skin-control {
+  flex-shrink: 0;
+}
+
+.demo-skin-control .fs-segmented__button {
+  padding: 7px 10px;
+}
+
+.demo-skin-card {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--fs-space-4);
+}
+
+.demo-skin-card .fs-card__head {
+  margin-bottom: 0;
+}
+
+.demo-skin-card .fs-card__title {
+  margin-top: 4px;
+  font-size: var(--fs-font-size-lg);
+}
+
+.demo-skin-card .fs-card__lead {
+  flex: 1;
+}
+
+.demo-skin-card--active {
+  border-color: var(--fs-line-indigo);
+  box-shadow: var(--fs-shadow-card-hover);
+}
+
+.demo-skin-swatches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.demo-skin-swatch {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--fs-line-strong);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.demo-skin-meta {
+  justify-content: space-between;
+  gap: var(--fs-space-2);
+}
+
 /* Palette and type */
 .demo-palette {
   display: grid;

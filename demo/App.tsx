@@ -9,14 +9,18 @@ import {
   IconButton,
   MetricStrip,
   Progress,
+  SKINS,
   SegmentedControl,
   StatusPill,
   TextField,
   Toggle,
+  getSkinDefinition,
+  setAppearance,
 } from '../src/react';
+import type { AppearanceTheme, SkinId } from '../src/react';
 import { ArrowRightIcon, BookIcon, CheckIcon, LayersIcon, MoonIcon, SparkIcon, SunIcon } from './icons';
 
-type Theme = 'dark' | 'light';
+type Theme = AppearanceTheme;
 type StudyMode = 'study' | 'review' | 'spell';
 
 interface ChoiceOption {
@@ -33,6 +37,11 @@ const choices: ChoiceOption[] = [
 
 const correctChoice = 'A';
 
+const SKIN_OPTIONS: ReadonlyArray<{ value: SkinId; label: string }> = [
+  { value: 'focus', label: 'Focus' },
+  { value: 'notion', label: 'Notion' },
+];
+
 function sectionTitle(eyebrow: string, title: string, lead: string) {
   return (
     <div className="fs-section-head">
@@ -47,8 +56,15 @@ function classNames(...values: Array<string | false | null | undefined>) {
   return values.filter(Boolean).join(' ');
 }
 
-export function App({ initialTheme = 'dark' }: { initialTheme?: Theme }) {
+export function App({
+  initialTheme = 'dark',
+  initialSkin = 'focus',
+}: {
+  initialTheme?: Theme;
+  initialSkin?: SkinId;
+}) {
   const [theme, setTheme] = useState<Theme>(initialTheme);
+  const [skin, setSkin] = useState<SkinId>(initialSkin);
   const [mode, setMode] = useState<StudyMode>('study');
   const [name, setName] = useState('');
   const [autoPlay, setAutoPlay] = useState(true);
@@ -58,16 +74,49 @@ export function App({ initialTheme = 'dark' }: { initialTheme?: Theme }) {
   const [dialogOpen, setDialogOpen] = useState(false);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
+    setAppearance(skin, theme);
+  }, [skin, theme]);
+
+  function chooseSkin(next: SkinId) {
+    if (next === skin) return;
+    setSkin(next);
+    setTheme(getSkinDefinition(next).defaultTheme);
+  }
 
   const isCorrect = submitted && choice === correctChoice;
+  const activeSkin = getSkinDefinition(skin);
+  const isNotionSkin = skin === 'notion';
+  const paletteSwatches: Array<[string, string]> = isNotionSkin
+    ? [
+        ['Paper', 'var(--fs-bg)'],
+        ['Feature panel', 'var(--fs-panel)'],
+        ['Action blue', 'var(--fs-accent)'],
+        ['Teal', 'var(--fs-success)'],
+        ['Portrait red', 'var(--fs-danger)'],
+        ['Hairline', 'var(--fs-line)'],
+      ]
+    : [
+        ['Background', 'var(--fs-bg)'],
+        ['Panel', 'var(--fs-panel)'],
+        ['Indigo', 'var(--fs-accent)'],
+        ['Mint', 'var(--fs-success)'],
+        ['Rose', 'var(--fs-danger)'],
+        ['Line', 'var(--fs-line-strong)'],
+      ];
+  const heroLead = isNotionSkin
+    ? theme === 'dark'
+      ? 'The dark companion built from the Notion palette — ink and ultramarine grounds, action blue and pastel accents.'
+      : 'A paper-bright color skin drawn from the Notion reference — white and warm-gray fields, ink type, action blue and pastel accents.'
+    : 'A dark-first design system for calm learning products — deep indigo surfaces, clear warm feedback and just enough glow to make the next step feel close.';
 
   return (
     <div className="fs-app">
       <header className="fs-topbar">
         <Brand className="fs-topbar__brand" />
         <nav className="fs-toolbar" aria-label="Showcase sections">
+          <a className="fs-toolbar__link" href="#skins">
+            Skins
+          </a>
           <a className="fs-toolbar__link" href="#foundations">
             Foundations
           </a>
@@ -82,8 +131,16 @@ export function App({ initialTheme = 'dark' }: { initialTheme?: Theme }) {
           </a>
         </nav>
         <div className="fs-topbar__actions">
+          <SegmentedControl
+            label="Skin"
+            hideLabel
+            className="demo-skin-control"
+            options={SKIN_OPTIONS}
+            value={skin}
+            onChange={chooseSkin}
+          />
           <IconButton
-            label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            label={`Switch to ${activeSkin.themes[theme === 'dark' ? 'light' : 'dark']} theme`}
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
           >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
@@ -96,15 +153,12 @@ export function App({ initialTheme = 'dark' }: { initialTheme?: Theme }) {
         <section className="fs-hero" aria-labelledby="demo-title">
           <span className="fs-hero__pill">
             <span className="fs-hero__dot" aria-hidden="true" />
-            Focus Study UI · v0.1
+            Focus Study UI · v0.2 · {activeSkin.label}
           </span>
           <h1 id="demo-title" className="fs-hero__title">
             Make focus feel inviting.
           </h1>
-          <p className="fs-hero__lead">
-            A dark-first design system for calm learning products — deep indigo surfaces, clear
-            warm feedback and just enough glow to make the next step feel close.
-          </p>
+          <p className="fs-hero__lead">{heroLead}</p>
           <div className="fs-hero__actions">
             <a className="fs-btn fs-btn--primary fs-btn--lg" href="#patterns">
               <span className="fs-btn__content">
@@ -117,7 +171,7 @@ export function App({ initialTheme = 'dark' }: { initialTheme?: Theme }) {
             </a>
           </div>
           <p className="demo-hero-note">
-            Semantic tokens · CSS primitives · React components · portable DSH skill
+            Two skins · semantic tokens · CSS primitives · React components · portable DSH skill
           </p>
         </section>
 
@@ -125,12 +179,68 @@ export function App({ initialTheme = 'dark' }: { initialTheme?: Theme }) {
           <MetricStrip
             ariaLabel="Focus Study UI at a glance"
             items={[
-              { label: 'Design tokens', value: '80+' },
+              { label: 'Design tokens', value: '100+' },
               { label: 'Primitives', value: '13' },
-              { label: 'Themes', value: '2' },
-              { label: 'Dependencies', value: '1' },
+              { label: 'Skins', value: '2' },
+              { label: 'Color modes', value: '4' },
             ]}
           />
+        </section>
+
+        <section id="skins" className="fs-section" aria-label="Skins">
+          {sectionTitle(
+            'Skins',
+            'Two skins, one study desk.',
+            'A skin swaps the color pattern — paper, ink, action color, surfaces and shadows — while spacing, type and motion stay consistent. Switch here or from the top bar.',
+          )}
+          <div className="fs-grid fs-grid--2 demo-grid">
+            {SKINS.map((item) => {
+              const active = skin === item.id;
+              const swatches =
+                item.id === 'notion'
+                  ? ['#ffffff', '#f6f5f4', '#0075de', '#e6f3fe', '#eadbfa', '#f64932', '#ffb110', '#03c1ba']
+                  : ['#111827', '#1f2937', '#6366f1', '#818cf8', '#34d399', '#fb7185'];
+              return (
+                <Card
+                  key={item.id}
+                  className={classNames('demo-skin-card', active && 'demo-skin-card--active')}
+                >
+                  <div className="fs-card__head">
+                    <div>
+                      <p className="fs-eyebrow">
+                        {item.id === 'notion' ? 'Second skin · extracted palette' : 'Default skin'}
+                      </p>
+                      <h3 className="fs-card__title">{item.label}</h3>
+                    </div>
+                    <StatusPill tone={active ? 'success' : 'neutral'}>
+                      {active ? 'Active' : item.id === 'notion' ? 'Notion palette' : 'Original palette'}
+                    </StatusPill>
+                  </div>
+                  <p className="fs-card__lead">{item.description}</p>
+                  <div className="demo-skin-swatches" aria-hidden="true">
+                    {swatches.map((color) => (
+                      <span
+                        key={color}
+                        className="demo-skin-swatch"
+                        style={{ background: color }}
+                      />
+                    ))}
+                  </div>
+                  <div className="fs-row demo-skin-meta">
+                    <span className="fs-pill fs-pill--neutral">{item.themes.light}</span>
+                    <span className="fs-pill fs-pill--neutral">{item.themes.dark}</span>
+                    <Button
+                      variant={item.id === 'notion' && !active ? 'primary' : 'ghost'}
+                      onClick={() => chooseSkin(item.id)}
+                      disabled={active}
+                    >
+                      {active ? 'Current skin' : `Use ${item.label}`}
+                    </Button>
+                  </div>
+                </Card>
+              );
+            })}
+          </div>
         </section>
 
         <section id="foundations" className="fs-section" aria-labelledby="foundations-title">
@@ -145,17 +255,10 @@ export function App({ initialTheme = 'dark' }: { initialTheme?: Theme }) {
                 <h2 id="foundations-title" className="fs-card__title">
                   Palette
                 </h2>
-                <StatusPill tone="info">Indigo night</StatusPill>
+                <StatusPill tone="info">{activeSkin.themes[theme]}</StatusPill>
               </div>
               <div className="demo-palette" aria-label="Palette swatches">
-                {[
-                  ['Background', 'var(--fs-bg)'],
-                  ['Panel', 'var(--fs-panel)'],
-                  ['Indigo', 'var(--fs-accent)'],
-                  ['Mint', 'var(--fs-success)'],
-                  ['Rose', 'var(--fs-danger)'],
-                  ['Line', 'var(--fs-line-strong)'],
-                ].map(([label, color]) => (
+                {paletteSwatches.map(([label, color]) => (
                   <div className="demo-swatch" key={label}>
                     <span className="demo-swatch__chip" style={{ background: color }} aria-hidden="true" />
                     <span className="demo-swatch__label">{label}</span>
@@ -163,8 +266,9 @@ export function App({ initialTheme = 'dark' }: { initialTheme?: Theme }) {
                 ))}
               </div>
               <p className="demo-note">
-                The light theme is the same structure with a warm near-white stage, violet text
-                accents and softer violet-tinted shadows.
+                {isNotionSkin
+                  ? 'Notion Paper is the signature light mode. Toggle the theme to see Notion Ink, the dark companion built from the reference’s ink, ultramarine and pastel accents.'
+                  : 'The light theme is the same structure with a warm near-white stage, violet text accents and softer violet-tinted shadows.'}
               </p>
             </Card>
             <Card>
@@ -191,7 +295,7 @@ export function App({ initialTheme = 'dark' }: { initialTheme?: Theme }) {
           {sectionTitle(
             'Components',
             'Primitives with a point of view.',
-            'Buttons, fields, switches and progress bars share the same radius, focus treatment and indigo glow — so a new screen feels native immediately.',
+            'Buttons, fields, switches and progress bars share the same radius, focus treatment and surface language — so a new screen feels native immediately.',
           )}
           <div className="fs-grid fs-grid--2 demo-grid">
             <Card>
@@ -296,7 +400,7 @@ export function App({ initialTheme = 'dark' }: { initialTheme?: Theme }) {
                     What does “wander” mean?
                   </h2>
                 </div>
-                <StatusPill tone="info">Indigo theme</StatusPill>
+                <StatusPill tone="info">{activeSkin.themes[theme]}</StatusPill>
               </div>
               <div className="fs-stack">
                 {choices.map((item) => {
@@ -349,7 +453,7 @@ export function App({ initialTheme = 'dark' }: { initialTheme?: Theme }) {
                     role="status"
                   >
                     {isCorrect
-                      ? 'The walk without a fixed purpose is the right one. The glow is for progress, not distraction.'
+                      ? 'The walk without a fixed purpose is the right one. The feedback stays clear and close, without competing with the next step.'
                       : 'The correct answer is A. The interface keeps the correction close without making a scene.'}
                   </Callout>
                 ) : null}
@@ -378,7 +482,7 @@ export function App({ initialTheme = 'dark' }: { initialTheme?: Theme }) {
                     <StatusPill tone="neutral">New 34</StatusPill>
                   </div>
                   <Callout tone="neutral" heading="A softer kind of streak">
-                    Keep the cues small: a glow, a line of copy, a mark that gives the eye
+                    Keep the cues small: a tint, a line of copy, a mark that gives the eye
                     somewhere to rest.
                   </Callout>
                 </div>
@@ -416,7 +520,9 @@ export function App({ initialTheme = 'dark' }: { initialTheme?: Theme }) {
               </p>
               <pre className="demo-code">
                 <code>{`import 'focus-study-ui/styles.css';
-import { Button, Card } from 'focus-study-ui';
+import { Button, Card, setAppearance } from 'focus-study-ui';
+
+setAppearance('notion', 'light');
 
 <Card>
   <Button>Start a session</Button>
@@ -446,7 +552,7 @@ import { Button, Card } from 'focus-study-ui';
                   </span>
                   <div>
                     <h3>Calm depth</h3>
-                    <p>Dark panels, one indigo light source, borders that whisper.</p>
+                    <p>Layered surfaces, one accent, borders that whisper.</p>
                   </div>
                 </div>
                 <div className="demo-principle">
@@ -469,7 +575,7 @@ import { Button, Card } from 'focus-study-ui';
                 </div>
               </div>
               <div className="fs-row demo-principles__foot">
-                <StatusPill tone="neutral">System font stack</StatusPill>
+                <StatusPill tone="neutral">Two skins</StatusPill>
                 <StatusPill tone="neutral">Dark / light</StatusPill>
                 <StatusPill tone="neutral">Reduced motion</StatusPill>
               </div>

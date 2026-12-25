@@ -1,16 +1,19 @@
 ---
 name: focus-study-ui
-description: Apply the Focus Study UI design system — a dark-first, indigo-lit study desk with semantic tokens, CSS primitives, React components and study patterns. Use when building or reshaping a web UI that should feel calm, focused and consistent with Focus Study UI.
+description: Apply the Focus Study UI design system — a study desk with two color skins (Focus Indigo and Notion), semantic tokens, CSS primitives, React components and study patterns. Use when building or reshaping a web UI that should feel calm, focused and consistent with Focus Study UI, or when switching between its skins.
 license: UNLICENSED
 ---
 
 # Focus Study UI
 
-Build new screens from **semantic tokens and existing primitives**, not from ad-hoc colors or a copied screenshot of another app. The design is a dark-first study desk with a deep navy stage, one indigo light source, soft rounded surfaces and quiet feedback. The light theme is a first-class alternative.
+Build new screens from **semantic tokens and existing primitives**, not from ad-hoc colors or a copied screenshot of another app. The design is a study desk with a deep indigo stage in Focus Indigo, a paper/ink palette in Notion, soft rounded surfaces and quiet feedback.
+
+**Skins** are color patterns: Focus Indigo (default) and Notion. Each has a light and dark mode; geometry, type, spacing and motion stay constant. Never hard-code a skin's colors into a component.
 
 ## Read first
 
 - `references/design-system.md` — the complete visual and interaction contract.
+- `references/notion-skin.md` — the Notion palette extraction, semantic mappings and accessible derivatives.
 - `assets/tokens.json` — the generated token map for design tools.
 - `assets/focus-study-ui.css` — standalone CSS, including tokens, base, primitives and signature patterns.
 - `assets/react/` — the typed React source for every primitive.
@@ -23,7 +26,8 @@ The canonical copy of this system lives in the Focus Study UI repository; these 
 Use this skill when a project wants the Focus Study UI look and feel, or when reviewing a page for consistency with it:
 
 - new pages, auth screens, dashboards, study/quiz flows, settings or empty states
-- a theme or palette that is too generic and needs the calm indigo desk atmosphere
+- a theme or palette that is too generic and needs the calm Focus Indigo or paper-bright Notion atmosphere
+- switching between Focus Indigo and Notion, or adding a theme-mode control
 - a visual review for spacing, surface depth, focus states and feedback rhythm
 
 ## Integration
@@ -39,7 +43,7 @@ Use this skill when a project wants the Focus Study UI look and feel, or when re
    ```tsx
    import { Button, Card } from 'focus-study-ui';
    ```
-   The real exports are `Brand`, `Button`, `Card`, `TextField`, `Toggle`, `SegmentedControl`, `StatusPill`, `Progress`, `MetricStrip`, `Callout`, `EmptyState`, `Dialog` and `IconButton`.
+   The real exports are `Brand`, `Button`, `Card`, `TextField`, `Toggle`, `SegmentedControl`, `StatusPill`, `Progress`, `MetricStrip`, `Callout`, `EmptyState`, `Dialog` and `IconButton`. Skin helpers: `SKINS`, `SKIN_IDS`, `setAppearance`, `setSkin`, `setTheme`, `getSkin`, `getTheme`, `getSkinDefinition`.
 
 If the package is unavailable, copy `assets/react/` into a local `src/focus-study-ui/` folder and copy `assets/focus-study-ui.css` into the app's global stylesheet. Do not copy only the JSX and then invent new colors.
 
@@ -53,23 +57,39 @@ If the package is unavailable, copy `assets/react/` into a local `src/focus-stud
 
 Use the `fs-` classes from `references/design-system.md`. CSS custom properties may be overridden after import.
 
-### Theme
+### Skins and themes
 
-Dark is the default. Switch the light theme by setting `data-theme="light"` on the root element, or `data-fs-theme="light"` on a wrapper:
+| Skin | Root setting | Signature | Light | Dark |
+|---|---|---|---|---|
+| Focus Indigo (default) | omit `data-fs-skin`, or set `focus` | Dark | Indigo Day | Indigo Night |
+| Notion | `data-fs-skin="notion"` | Light | Notion Paper | Notion Ink |
+
+Switch one complete appearance pair on the document root:
 
 ```ts
-document.documentElement.dataset.theme = 'light';
+import { setAppearance } from 'focus-study-ui';
+
+setAppearance('notion', 'light'); // Notion Paper
+setAppearance('notion', 'dark');  // Notion Ink
+setAppearance('focus', 'dark');   // Indigo Night (default)
 ```
 
-Do not duplicate the component CSS per theme. Override semantic tokens only where a project needs a brand variation.
+Or the raw root attributes: `<html data-fs-skin="notion" data-theme="light">`.
+
+- `data-fs-skin` selects the skin; it is root-scoped in v0.2.
+- `data-theme` selects dark/light for any skin. If omitted, each skin's signature theme applies (Focus = dark, Notion = light).
+- `data-fs-theme="light"` on a wrapper remains a scoped-light option for the default Focus Indigo skin; for Notion, set `data-theme` on the root.
+- Do not duplicate component CSS per skin or theme. Override semantic tokens only when a project needs a brand variation.
+- `references/notion-skin.md` lists the source palette, mappings and accessible shade derivations.
 
 ## Hard rules
 
 1. **Use tokens.** Components must reference `--fs-*` variables, not hardcoded hex values (except palette definitions themselves).
 2. **Keep the desk calm.** One primary action per area. Secondary controls are muted or ghost. Do not add loud decorative layers behind content.
-3. **Dark first, light supported.** Check both themes after any change; check borders, shadows, focus rings and status pills in both.
-4. **Use existing primitives.** Before creating a new class, check `assets/focus-study-ui.css` and the React primitives. Only add a primitive when the same pattern is needed in at least two screens.
-5. **Accessibility is part of the primitive.**
+3. **Check every skin/mode you use.** Focus Indigo is dark-first; Notion is light-first. Check borders, shadows, focus rings and status pills in each of the four modes (Indigo Night/Day, Notion Paper/Ink).
+4. **Skins are color patterns, not a Notion clone.** Do not import Notion's layout, type scale, bento composition or illustrations as part of the skin; use Focus Study UI geometry and primitives.
+5. **Use existing primitives.** Before creating a new class, check `assets/focus-study-ui.css` and the React primitives. Only add a primitive when the same pattern is needed in at least two screens.
+6. **Accessibility is part of the primitive.**
    - Buttons and choice rows are real buttons.
    - Icon-only controls use `IconButton` or an explicit `aria-label`.
    - Fields have labels, errors and hints linked with `aria-describedby`.
@@ -78,7 +98,7 @@ Do not duplicate the component CSS per theme. Override semantic tokens only wher
    - Feedback that appears dynamically uses `role="status"` or `role="alert"`.
    - Never rely on color alone for selected/correct/wrong states.
    - Preserve the visible focus ring and reduced-motion behavior.
-6. **Responsive by default.** Lay out at 390px and 1440px. Use `.fs-grid--2/3/4`, `.fs-container`, and the stack/row helpers rather than nested fixed widths.
+7. **Responsive by default.** Lay out at 390px and 1440px. Use `.fs-grid--2/3/4`, `.fs-container`, and the stack/row helpers rather than nested fixed widths.
 
 ## Visual recipes
 
@@ -106,7 +126,7 @@ Use `EmptyState` for calm no-content states, `Callout tone="danger"` for recover
 
 Before finishing any page:
 
-- Test both themes (`data-theme="light"` and dark default).
+- Test each skin/mode you use: Focus Indigo Indigo Night/Day, Notion Paper and Notion Ink.
 - Test 390px and 1440px; verify no horizontal overflow.
 - Tab through all controls and check the focus ring.
 - Check status/error copy is not color-only.
