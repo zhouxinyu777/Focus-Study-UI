@@ -85,6 +85,29 @@ Or the raw root attributes: `<html data-fs-skin="notion" data-theme="light">`.
 - Do not duplicate component CSS per skin or theme. Override semantic tokens only when a project needs a brand variation.
 - `references/skins.md` lists the source palettes, mappings and accessible shade derivations for Notion and Grain.
 
+## New project: choose a skin
+
+A skin is a root-level application setting, not a skill argument. When a user asks for a skin,
+apply it by name in the generated app:
+
+- No preference given: keep the default Focus Indigo. With no `data-theme`, this is Indigo Night.
+- A skin name only: use that skin's signature theme — Focus Indigo = dark, Notion = light (Notion
+  Paper), Grain = light (Grain Mint).
+- A named theme: set both attributes — for example `data-fs-skin="grain"` and
+  `data-theme="dark"` for Grain Night; `data-fs-skin="notion"` and `data-theme="dark"` for
+  Notion Ink.
+
+Prefer static root attributes on `<html>` in `index.html` or the SSR root layout so there is no
+flash before hydration:
+
+```html
+<html lang="en" data-fs-skin="grain" data-theme="light">
+```
+
+For a client-only switch, call `setAppearance(skin, theme)` once at startup, then use
+`setSkin` / `setTheme` for later controls. Do not treat the skin as a localStorage-only detail
+that leaves the initial markup on Focus Indigo; the default should match the written app.
+
 ## Hard rules
 
 1. **Use tokens.** Components must reference `--fs-*` variables, not hardcoded hex values (except palette definitions themselves).

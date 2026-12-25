@@ -208,6 +208,65 @@ The skill is an operating manual for an agent; the **spec and tokens remain the 
 truth**. Run `pnpm sync:skill` after changing the spec, tokens or React source to refresh the
 skill assets.
 
+### Specify a skin in a new project with the skill
+
+A skin is not a skill argument or a hidden config flag: it is a **root-level application
+setting**. The skill reads that setting and applies the matching token contract.
+
+1. Copy the skill into the new project:
+
+   ```text
+   Focus-Study-UI/skill/focus-study-ui/
+     → <new-project>/.agents/skills/focus-study-ui/
+   ```
+
+   Start the workspace session in the new project so DSH picks up the local skill.
+
+2. Install the package (see [From this local checkout](#from-this-local-checkout)) and import
+   `focus-study-ui/styles.css` once. Alternatively, copy the skill's
+   `assets/focus-study-ui.css` for CSS-only use or its `assets/react/` when you cannot install
+   the package.
+
+3. Set the project default on the root element in `index.html` or the SSR root layout:
+
+   ```html
+   <!-- Grain Mint -->
+   <html lang="en" data-fs-skin="grain" data-theme="light">
+
+   <!-- Notion Ink -->
+   <html lang="en" data-fs-skin="notion" data-theme="dark">
+
+   <!-- Focus Indigo, dark (default skin when the attribute is omitted) -->
+   <html lang="en">
+   ```
+
+   For a client-only switch, call the helper instead:
+
+   ```ts
+   import { setAppearance } from 'focus-study-ui';
+
+   setAppearance('grain', 'light'); // Grain Mint
+   ```
+
+   Use `data-fs-skin` for the skin and `data-theme` for light/dark. Put both on the same root
+   element. Notion's and Grain's signature themes are light; their dark companions are
+   `data-theme="dark"`.
+
+4. Tell the agent which skin to build with, for example:
+
+   > Use the focus-study-ui skill. Build this project with the Grain skin, Grain Mint light
+   > mode. Set the root attributes accordingly and use the semantic tokens and primitives; do
+   > not use raw reference colors.
+
+   Or:
+
+   > Use the focus-study-ui skill with the Notion skin. Default to Notion Paper and expose a
+   > light/dark switch using `setAppearance`.
+
+   The skill will read the full skin guide in its `references/skins.md` (the repository copy is
+   [`docs/skins.md`](docs/skins.md)) and apply the named skin. The built-in IDs are `focus`,
+   `notion` and `grain`.
+
 ## Development
 
 ```bash
