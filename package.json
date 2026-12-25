@@ -1,9 +1,9 @@
 {
   "name": "focus-study-ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Focus Study UI — a two-skin study desk design system with semantic CSS tokens, HTML/CSS primitives, React components and Focus Indigo / Notion Paper color skins.",
+  "description": "Focus Study UI — a three-skin study desk design system with semantic CSS tokens, HTML/CSS primitives, React components and Focus Indigo, Notion and Grain color skins.",
   "license": "UNLICENSED",
   "homepage": "https://github.com/zhouxinyu777/Focus-Study-UI#readme",
   "repository": {

@@ -1,19 +1,19 @@
 ---
 name: focus-study-ui
-description: Apply the Focus Study UI design system — a study desk with two color skins (Focus Indigo and Notion), semantic tokens, CSS primitives, React components and study patterns. Use when building or reshaping a web UI that should feel calm, focused and consistent with Focus Study UI, or when switching between its skins.
+description: Apply the Focus Study UI design system — a study desk with three color skins (Focus Indigo, Notion and Grain), semantic tokens, CSS primitives, React components and study patterns. Use when building or reshaping a web UI that should feel calm, focused and consistent with Focus Study UI, or when switching between its skins.
 license: UNLICENSED
 ---
 
 # Focus Study UI
 
-Build new screens from **semantic tokens and existing primitives**, not from ad-hoc colors or a copied screenshot of another app. The design is a study desk with a deep indigo stage in Focus Indigo, a paper/ink palette in Notion, soft rounded surfaces and quiet feedback.
+Build new screens from **semantic tokens and existing primitives**, not from ad-hoc colors or a copied screenshot of another app. The design is a study desk with a deep indigo stage in Focus Indigo, a paper/ink palette in Notion, a mint-lit palette in Grain, soft rounded surfaces and quiet feedback.
 
-**Skins** are color patterns: Focus Indigo (default) and Notion. Each has a light and dark mode; geometry, type, spacing and motion stay constant. Never hard-code a skin's colors into a component.
+**Skins** are color patterns: Focus Indigo (default), Notion and Grain. Each has a light and dark mode; geometry, type, spacing and motion stay constant. Never hard-code a skin's colors into a component.
 
 ## Read first
 
 - `references/design-system.md` — the complete visual and interaction contract.
-- `references/notion-skin.md` — the Notion palette extraction, semantic mappings and accessible derivatives.
+- `references/skins.md` — all three skins, their source palette extraction, semantic mappings and accessible derivatives.
 - `assets/tokens.json` — the generated token map for design tools.
 - `assets/focus-study-ui.css` — standalone CSS, including tokens, base, primitives and signature patterns.
 - `assets/react/` — the typed React source for every primitive.
@@ -26,8 +26,8 @@ The canonical copy of this system lives in the Focus Study UI repository; these 
 Use this skill when a project wants the Focus Study UI look and feel, or when reviewing a page for consistency with it:
 
 - new pages, auth screens, dashboards, study/quiz flows, settings or empty states
-- a theme or palette that is too generic and needs the calm Focus Indigo or paper-bright Notion atmosphere
-- switching between Focus Indigo and Notion, or adding a theme-mode control
+- a theme or palette that is too generic and needs the calm Focus Indigo, paper-bright Notion or mint-lit Grain atmosphere
+- switching between Focus Indigo, Notion and Grain, or adding a theme-mode control
 - a visual review for spacing, surface depth, focus states and feedback rhythm
 
 ## Integration
@@ -63,6 +63,7 @@ Use the `fs-` classes from `references/design-system.md`. CSS custom properties 
 |---|---|---|---|---|
 | Focus Indigo (default) | omit `data-fs-skin`, or set `focus` | Dark | Indigo Day | Indigo Night |
 | Notion | `data-fs-skin="notion"` | Light | Notion Paper | Notion Ink |
+| Grain | `data-fs-skin="grain"` | Light | Grain Mint | Grain Night |
 
 Switch one complete appearance pair on the document root:
 
@@ -71,23 +72,25 @@ import { setAppearance } from 'focus-study-ui';
 
 setAppearance('notion', 'light'); // Notion Paper
 setAppearance('notion', 'dark');  // Notion Ink
+setAppearance('grain', 'light');  // Grain Mint
+setAppearance('grain', 'dark');   // Grain Night
 setAppearance('focus', 'dark');   // Indigo Night (default)
 ```
 
 Or the raw root attributes: `<html data-fs-skin="notion" data-theme="light">`.
 
-- `data-fs-skin` selects the skin; it is root-scoped in v0.2.
+- `data-fs-skin` selects the skin; it is root-scoped in v0.3.
 - `data-theme` selects dark/light for any skin. If omitted, each skin's signature theme applies (Focus = dark, Notion = light).
 - `data-fs-theme="light"` on a wrapper remains a scoped-light option for the default Focus Indigo skin; for Notion, set `data-theme` on the root.
 - Do not duplicate component CSS per skin or theme. Override semantic tokens only when a project needs a brand variation.
-- `references/notion-skin.md` lists the source palette, mappings and accessible shade derivations.
+- `references/skins.md` lists the source palettes, mappings and accessible shade derivations for Notion and Grain.
 
 ## Hard rules
 
 1. **Use tokens.** Components must reference `--fs-*` variables, not hardcoded hex values (except palette definitions themselves).
 2. **Keep the desk calm.** One primary action per area. Secondary controls are muted or ghost. Do not add loud decorative layers behind content.
-3. **Check every skin/mode you use.** Focus Indigo is dark-first; Notion is light-first. Check borders, shadows, focus rings and status pills in each of the four modes (Indigo Night/Day, Notion Paper/Ink).
-4. **Skins are color patterns, not a Notion clone.** Do not import Notion's layout, type scale, bento composition or illustrations as part of the skin; use Focus Study UI geometry and primitives.
+3. **Check every skin/mode you use.** Focus Indigo is dark-first; Notion and Grain are light-first. Check borders, shadows, focus rings and status pills in the six modes (Indigo Night/Day, Notion Paper/Ink, Grain Mint/Night).
+4. **Skins are color patterns, not clones.** Do not import Notion's or Grain's layout, type scale, illustration or page recipes as part of the skin; use Focus Study UI geometry and primitives. Grain's accessible action tokens `#007a47`/`#006b3f` are intentional; don't substitute the raw `#009959` for white-label text.
 5. **Use existing primitives.** Before creating a new class, check `assets/focus-study-ui.css` and the React primitives. Only add a primitive when the same pattern is needed in at least two screens.
 6. **Accessibility is part of the primitive.**
    - Buttons and choice rows are real buttons.
@@ -126,7 +129,7 @@ Use `EmptyState` for calm no-content states, `Callout tone="danger"` for recover
 
 Before finishing any page:
 
-- Test each skin/mode you use: Focus Indigo Indigo Night/Day, Notion Paper and Notion Ink.
+- Test each skin/mode you use: Focus Indigo Indigo Night/Day, Notion Paper/Ink, Grain Mint/Night.
 - Test 390px and 1440px; verify no horizontal overflow.
 - Tab through all controls and check the focus ring.
 - Check status/error copy is not color-only.

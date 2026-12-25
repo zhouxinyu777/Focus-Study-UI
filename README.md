@@ -1,11 +1,11 @@
 # Focus Study UI
 
-A **two-skin study desk design system** for calm learning products.
+A **three-skin study desk design system** for calm learning products.
 
 [GitHub repository](https://github.com/zhouxinyu777/Focus-Study-UI)
 
 **Focus Study UI** is a visual language portable kit: semantic tokens, framework-agnostic CSS primitives, typed React components, a
-visual showcase and a self-contained DSH skill. Version 0.2 ships two color skins — **Focus Indigo** and **Notion** — each with a light and a dark mode.
+visual showcase and a self-contained DSH skill. Version 0.3 ships three color skins — **Focus Indigo**, **Notion** and **Grain** — each with a light and a dark mode.
 
 <p align="center">
   <img src="docs/preview-hero-focus-night.png" alt="Focus Indigo — Indigo Night" width="49%" />
@@ -17,13 +17,20 @@ visual showcase and a self-contained DSH skill. Version 0.2 ships two color skin
   <img src="docs/preview-hero-notion-ink.png" alt="Notion — Notion Ink" width="49%" />
 </p>
 
-<p align="center"><sub>Focus Indigo · Indigo Night / Indigo Day · Notion · Notion Paper / Notion Ink · 1440px desktop · responsive to 390px</sub></p>
+<p align="center">
+  <img src="docs/preview-hero-grain-mint.png" alt="Grain — Grain Mint" width="49%" />
+  <img src="docs/preview-hero-grain-night.png" alt="Grain — Grain Night" width="49%" />
+</p>
+
+<p align="center"><sub>Focus Indigo · Indigo Night / Indigo Day · Notion · Notion Paper / Notion Ink · Grain · Grain Mint / Grain Night · 1440px desktop · responsive to 390px</sub></p>
 
 **Full showcase:** [Focus night](docs/preview-focus-night.png) · [Focus day](docs/preview-focus-day.png) ·
-[Notion Paper](docs/preview-notion-paper.png) · [Notion Ink](docs/preview-notion-ink.png).
+[Notion Paper](docs/preview-notion-paper.png) · [Notion Ink](docs/preview-notion-ink.png) ·
+[Grain Mint](docs/preview-grain-mint.png) · [Grain Night](docs/preview-grain-night.png).
 
 **Mobile:** [Focus night](docs/preview-mobile-focus-night.png) · [Focus day](docs/preview-mobile-focus-day.png) ·
-[Notion Paper](docs/preview-mobile-notion-paper.png) · [Notion Ink](docs/preview-mobile-notion-ink.png).
+[Notion Paper](docs/preview-mobile-notion-paper.png) · [Notion Ink](docs/preview-mobile-notion-ink.png) ·
+[Grain Mint](docs/preview-mobile-grain-mint.png) · [Grain Night](docs/preview-mobile-grain-night.png).
 Run `pnpm dev` for the interactive version and switch skins from the top bar.
 
 ## What's inside
@@ -31,8 +38,8 @@ Run `pnpm dev` for the interactive version and switch skins from the top bar.
 | Layer | What it gives you |
 |---|---|
 | **Design spec** | [`spec.md`](spec.md): visual thesis, tokens, components, patterns, accessibility and rebranding rules |
-| **Skin palette** | [`docs/skins.md`](docs/skins.md): the Focus Indigo / Notion skin system, the extracted Notion source palette and accessible mappings |
-| **Tokens** | [`src/styles/tokens.css`](src/styles/tokens.css) and generated [`tokens.json`](tokens.json); two skins, four resolved color modes and the legacy Focus map |
+| **Skin palette** | [`docs/skins.md`](docs/skins.md): the Focus Indigo / Notion / Grain skin system, both extracted source palettes and accessible mappings |
+| **Tokens** | [`src/styles/tokens.css`](src/styles/tokens.css) and generated [`tokens.json`](tokens.json); three skins, six resolved color modes and the legacy Focus map |
 | **CSS kit** | `dist/focus-study-ui.css`: tokens + reset/base + primitives + optional signature patterns, with no framework required |
 | **React** | Typed primitives exported from `focus-study-ui`: `Brand`, `Button`, `IconButton`, `Card`, `TextField`, `Toggle`, `SegmentedControl`, `StatusPill`, `Progress`, `MetricStrip`, `Callout`, `EmptyState`, `Dialog` plus skin helpers `SKINS`, `setAppearance`, `setSkin`, `setTheme`, `getSkin`, `getTheme` |
 | **Showcase** | Interactive skin + theme reference page with every primitive and study pattern |
@@ -45,7 +52,7 @@ pnpm install
 pnpm dev
 ```
 
-`pnpm dev` starts the showcase at Vite's local URL. Use the **Focus / Notion** control and the
+`pnpm dev` starts the showcase at Vite's local URL. Use the **Focus / Notion / Grain** control and the
 sun/moon toggle in the top bar, or the Skins section, to switch the color pattern and mode.
 
 ## Use it in another project
@@ -100,12 +107,13 @@ Use the `fs-` classes from [`spec.md`](spec.md). For partial adoption, import
 
 ### Skins, themes and rebranding
 
-Two skins ship by default:
+Three skins ship by default:
 
 | Skin | Root setting | Signature theme | Light mode | Dark mode |
 |---|---|---|---|---|
 | **Focus Indigo** | default, or `data-fs-skin="focus"` | Dark | Indigo Day | Indigo Night |
 | **Notion** | `data-fs-skin="notion"` | Light | Notion Paper | Notion Ink |
+| **Grain** | `data-fs-skin="grain"` | Light | Grain Mint | Grain Night |
 
 Switch both attributes with the typed helper:
 
@@ -114,6 +122,8 @@ import { setAppearance } from 'focus-study-ui';
 
 setAppearance('notion', 'light'); // Notion Paper
 setAppearance('notion', 'dark');  // Notion Ink
+setAppearance('grain', 'light');  // Grain Mint
+setAppearance('grain', 'dark');   // Grain Night
 setAppearance('focus', 'dark');   // Indigo Night (default)
 ```
 
@@ -124,14 +134,14 @@ Or set the root attributes directly:
 ```
 
 `data-theme` controls dark/light for every skin. If it is omitted, the skin's signature theme
-applies: Focus Indigo is dark; Notion is light. `data-fs-theme="light"` on a wrapper remains
-available for scoping a light section inside Focus Indigo; for Notion, set `data-theme` on the
-root.
+applies: Focus Indigo is dark; Notion and Grain are light. `data-fs-theme="light"` on a wrapper
+remains available for scoping a light section inside Focus Indigo; for Notion and Grain, set
+`data-theme` on the root.
 
 The exported `SKINS`, `SKIN_IDS`, `setSkin`, `setTheme`, `getSkin`, `getTheme` and
 `getSkinDefinition` helpers support building your own switcher. See
-[`docs/skins.md`](docs/skins.md) for the Notion source palette, accessible derivations and a
-complete token mapping.
+[`docs/skins.md`](docs/skins.md) for the Notion and Grain source palettes, accessible
+derivations and complete token mappings.
 
 Override semantic tokens after import rather than rewriting component CSS:
 
@@ -144,6 +154,10 @@ Override semantic tokens after import rather than rewriting component CSS:
 :root[data-fs-skin='notion'] {
   --fs-accent: #0b73d9;
 }
+
+:root[data-fs-skin='grain'] {
+  --fs-accent: #006b3f;
+}
 ```
 
 Keep the `--fs-on-accent` contrast and re-check the soft status backgrounds when changing
@@ -152,11 +166,11 @@ hues. The full token list is in [`tokens.json`](tokens.json) and
 
 ## The design in one glance
 
-- **Stage:** Focus Indigo uses deep navy lit by one indigo radial source; Notion uses white paper or ink black with an ultramarine glow.
-- **Surface:** rounded panels with hairline borders and soft shadows: indigo glow in Focus, four-layer paper elevation in Notion Paper and ink panels in Notion Ink.
+- **Stage:** Focus Indigo uses deep navy lit by one indigo radial source; Notion uses white paper or ink black with an ultramarine glow; Grain uses milk-white with mint/ice pools or graphite black with a mint glow.
+- **Surface:** rounded panels with hairline borders and soft shadows: indigo glow in Focus, four-layer paper elevation in Notion, and quiet tile lift in Grain Mint (ink panels in Grain Night).
 - **Type:** confident, tightly tracked titles; compact uppercase labels; calm supporting copy.
-- **Action:** one primary per area — indigo gradient in Focus Indigo; flat action blue `#0075de` in Notion.
-- **Feedback:** mint / rose / yellow in Focus Indigo; teal / red / golden yellow in Notion; never colour-only.
+- **Action:** one primary per area — indigo gradient in Focus Indigo; flat action blue `#0075de` in Notion; action green `#007a47` in Grain Mint and bright green `#00b96c` with ink labels in Grain Night.
+- **Feedback:** mint / rose / yellow in Focus Indigo; teal / red / golden yellow in Notion; green / derived red / derived amber in Grain; never colour-only.
 - **Motion:** short fades and one-pixel lifts; reduced-motion support built in.
 - **Signature composition:** centred hero → quiet metric strip → generous cards → one clear
   next question.
@@ -186,7 +200,7 @@ A DSH skill for applying this system is included at
 
 Use it in another workspace by copying the `focus-study-ui/` folder into the target project's
 `.agents/skills/` directory. The skill is self-contained: it includes the reference spec,
-the Notion skin reference, standalone CSS, token JSON and React source. Its instructions cover
+the skin reference, standalone CSS, token JSON and React source. Its instructions cover
 integration, skins/themes, hard rules, study recipes and an accessibility/theme verification
 checklist.
 
@@ -215,10 +229,10 @@ Build artifacts:
 
 ## Status and scope
 
-Version **0.2.0** adds a two-skin color system on top of the original release: 2 skins, 4
-resolved color modes, 101 base tokens, 13 React primitives, CSS primitives, signature study
-patterns, a showcase and a portable skill. The package is intentionally private and unlicensed
-until the owner chooses publishing terms.
+Version **0.3.0** ships a three-skin color system: 3 skins, 6 resolved color modes, 101 base
+tokens, 13 React primitives, CSS primitives, signature study patterns, a showcase and a portable
+skill. The package is intentionally private and unlicensed until the owner chooses publishing
+terms.
 
 ## Personal-use declaration
 

@@ -1,6 +1,7 @@
 /* Focus Study UI — semantic tokens and skins.
    Default skin: Focus Indigo (dark first; light via data-theme="light").
    Second skin: Notion (root-level opt-in via data-fs-skin="notion").
+   Third skin: Grain (root-level opt-in via data-fs-skin="grain").
    Shared type, spacing, radii and motion stay constant across skins. */
 :root {
   color-scheme: dark;
@@ -328,4 +329,142 @@
   --fs-progress-danger-glow: none;
   --fs-hero-dot-glow: none;
   --fs-focus-ring: 0 0 0 3px rgba(9, 127, 232, 0.42);
+}
+
+/* Skin: Grain — light (Grain Mint). Colors extracted from the supplied
+   "Grain — mint lit workspaces" reference: milk-white canvas, graphite ink, green action,
+   mint and ice-blue washes. The action token is darkened slightly for white-label contrast. */
+:root[data-fs-skin='grain'] {
+  color-scheme: light;
+
+  --fs-bg: #fafafa;
+  --fs-bg-deep: #f0f0f0;
+  --fs-panel: #ffffff;
+  --fs-panel-soft: #f2f9f6;
+  --fs-panel-raised: #ffffff;
+  --fs-line: #f0f0f0;
+  --fs-line-strong: #c9c9c9;
+  --fs-line-indigo: rgba(0, 153, 89, 0.32);
+  --fs-text: #313232;
+  --fs-text-strong: #0a0a0a;
+  --fs-muted: #545454;
+  --fs-dim: #707070;
+  --fs-accent: #007a47;
+  --fs-accent-2: #00b96c;
+  --fs-accent-3: #006b3f;
+  --fs-accent-4: #007a47;
+  --fs-accent-deep: #ddfbef;
+  --fs-on-accent: #ffffff;
+  --fs-accent-border: rgba(0, 153, 89, 0.35);
+  --fs-success: #007a47;
+  --fs-danger: #b42318;
+  --fs-warning: #8a5a00;
+  --fs-success-soft: #e6fbf3;
+  --fs-success-line: rgba(0, 185, 108, 0.38);
+  --fs-danger-soft: #fff1ee;
+  --fs-danger-line: rgba(180, 35, 24, 0.28);
+  --fs-warning-soft: #fff8e6;
+  --fs-warning-line: rgba(138, 90, 0, 0.3);
+  --fs-info-soft: #eef7fb;
+  --fs-info-line: #c9e2f5;
+
+  --fs-body-bg: radial-gradient(980px 520px at 0% 82%, rgba(201, 226, 245, 0.42), transparent 68%),
+    radial-gradient(900px 520px at 100% 62%, rgba(221, 251, 239, 0.72), transparent 70%),
+    radial-gradient(760px 420px at 55% -10%, rgba(255, 255, 255, 0.9), transparent 72%), var(--fs-bg);
+  --fs-card-bg: linear-gradient(180deg, #ffffff, #fbfdfc);
+  --fs-card-bg-soft: #fafafa;
+  --fs-toolbar-bg: rgba(255, 255, 255, 0.62);
+  --fs-toolbar-line: rgba(0, 0, 0, 0.08);
+  --fs-control-bg: #ffffff;
+  --fs-control-bg-hover: #fafafa;
+  --fs-button-muted-bg: #e6e6e6;
+  --fs-button-muted-bg-hover: #f0f0f0;
+  --fs-button-muted-text: #141414;
+  --fs-ghost-bg: rgba(255, 255, 255, 0.4);
+  --fs-ghost-hover: rgba(255, 255, 255, 0.8);
+  --fs-track-bg: #f0f0f0;
+  --fs-accent-gradient: linear-gradient(135deg, #007a47, #007a47);
+  --fs-accent-gradient-hover: #006b3f;
+  --fs-brand-gradient: linear-gradient(90deg, #006b3f 0%, #009959 100%);
+  --fs-backdrop: rgba(16, 24, 40, 0.28);
+  --fs-shadow-card: 0 1px 2px 0 rgba(16, 24, 40, 0.04), 0 4px 8px 0 rgba(0, 0, 0, 0.04);
+  --fs-shadow-card-hover: 0 1px 2px 0 rgba(16, 24, 40, 0.04), 0 4px 20px 0 rgba(0, 0, 0, 0.08);
+  --fs-shadow-float: 0 4px 20px 0 rgba(0, 0, 0, 0.08), 0 18px 48px -24px rgba(0, 0, 0, 0.16);
+  --fs-shadow-toolbar: 0 4px 8px 0 rgba(0, 0, 0, 0.04);
+  --fs-shadow-glow: 0 8px 24px -14px rgba(0, 153, 89, 0.45);
+  --fs-shadow-glow-hover: 0 10px 26px -14px rgba(0, 185, 108, 0.5);
+  --fs-progress-glow: 0 0 14px rgba(0, 185, 108, 0.22);
+  --fs-progress-success-glow: 0 0 14px rgba(0, 185, 108, 0.25);
+  --fs-progress-danger-glow: 0 0 14px rgba(180, 35, 24, 0.18);
+  --fs-hero-dot-glow: 0 0 12px rgba(0, 185, 108, 0.55);
+  --fs-focus-ring: 0 0 0 3px rgba(0, 153, 89, 0.24);
+}
+
+/* Skin: Grain — dark (Grain Night). The reference is light-first; this companion uses its
+   graphite/black neutrals, green action and mint/ice accents with derived accessible feedback colors. */
+:root[data-fs-skin='grain'][data-theme='dark'] {
+  color-scheme: dark;
+
+  --fs-bg: #0a0a0a;
+  --fs-bg-deep: #000000;
+  --fs-panel: #141414;
+  --fs-panel-soft: #101010;
+  --fs-panel-raised: #1c1c1c;
+  --fs-line: rgba(255, 255, 255, 0.12);
+  --fs-line-strong: rgba(255, 255, 255, 0.22);
+  --fs-line-indigo: rgba(0, 185, 108, 0.45);
+  --fs-text: #f0f0f0;
+  --fs-text-strong: #ffffff;
+  --fs-muted: #949494;
+  --fs-dim: #8a8a8a;
+  --fs-accent: #00b96c;
+  --fs-accent-2: #00b96c;
+  --fs-accent-3: #ddfbef;
+  --fs-accent-4: #ffffff;
+  --fs-accent-deep: #0f3d2a;
+  --fs-on-accent: #061f13;
+  --fs-accent-border: rgba(0, 185, 108, 0.55);
+  --fs-success: #00b96c;
+  --fs-danger: #ff806e;
+  --fs-warning: #ffc857;
+  --fs-success-soft: rgba(0, 185, 108, 0.14);
+  --fs-success-line: rgba(0, 185, 108, 0.4);
+  --fs-danger-soft: rgba(255, 128, 110, 0.12);
+  --fs-danger-line: rgba(255, 128, 110, 0.34);
+  --fs-warning-soft: rgba(255, 200, 87, 0.12);
+  --fs-warning-line: rgba(255, 200, 87, 0.3);
+  --fs-info-soft: rgba(201, 226, 245, 0.12);
+  --fs-info-line: rgba(201, 226, 245, 0.32);
+
+  --fs-body-bg: radial-gradient(900px 460px at 50% -8%, rgba(0, 185, 108, 0.22), transparent 68%),
+    radial-gradient(760px 440px at 100% 62%, rgba(201, 226, 245, 0.1), transparent 70%),
+    radial-gradient(600px 400px at 0% 80%, rgba(0, 153, 89, 0.08), transparent 70%), var(--fs-bg);
+  --fs-card-bg: linear-gradient(180deg, #151515, #101010);
+  --fs-card-bg-soft: #101010;
+  --fs-toolbar-bg: rgba(10, 10, 10, 0.84);
+  --fs-toolbar-line: rgba(255, 255, 255, 0.1);
+  --fs-control-bg: #141414;
+  --fs-control-bg-hover: #1c1c1c;
+  --fs-button-muted-bg: rgba(221, 251, 239, 0.1);
+  --fs-button-muted-bg-hover: rgba(221, 251, 239, 0.18);
+  --fs-button-muted-text: #ddfbef;
+  --fs-ghost-bg: rgba(20, 20, 20, 0.6);
+  --fs-ghost-hover: rgba(255, 255, 255, 0.08);
+  --fs-track-bg: rgba(255, 255, 255, 0.1);
+  --fs-accent-gradient: linear-gradient(135deg, #00b96c, #00b96c);
+  --fs-accent-gradient-hover: #1ed58b;
+  --fs-brand-gradient: linear-gradient(90deg, #00b96c 0%, #ddfbef 100%);
+  --fs-backdrop: rgba(0, 0, 0, 0.65);
+  --fs-shadow-card: 0 20px 44px -28px rgba(0, 0, 0, 0.85);
+  --fs-shadow-card-hover: 0 20px 44px -28px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(0, 185, 108, 0.24);
+  --fs-shadow-float: 0 24px 60px -20px rgba(0, 0, 0, 0.9);
+  --fs-shadow-toolbar: 0 16px 36px -20px rgba(0, 0, 0, 0.7);
+  --fs-shadow-glow: 0 8px 24px -14px rgba(0, 185, 108, 0.35);
+  --fs-shadow-glow-hover: 0 10px 26px -14px rgba(0, 185, 108, 0.45);
+  --fs-progress-glow: 0 0 14px rgba(0, 185, 108, 0.3);
+  --fs-progress-success-glow: 0 0 14px rgba(0, 185, 108, 0.3);
+  --fs-progress-danger-glow: 0 0 14px rgba(255, 128, 110, 0.22);
+  --fs-hero-dot-glow: 0 0 12px rgba(0, 185, 108, 0.65);
+  --fs-focus-ring: 0 0 0 3px rgba(0, 185, 108, 0.36);
 }

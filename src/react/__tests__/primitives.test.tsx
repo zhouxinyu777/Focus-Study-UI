@@ -211,10 +211,10 @@ describe('Focus Study UI skins', () => {
     delete document.documentElement.dataset.theme;
   });
 
-  it('publishes both skin families and their signature themes', () => {
-    expect(SKIN_IDS).toEqual(['focus', 'notion']);
+  it('publishes all three skin families and their signature themes', () => {
+    expect(SKIN_IDS).toEqual(['focus', 'notion', 'grain']);
     expect(APPEARANCE_THEMES).toEqual(['dark', 'light']);
-    expect(SKINS.map((skin) => skin.id)).toEqual(['focus', 'notion']);
+    expect(SKINS.map((skin) => skin.id)).toEqual(['focus', 'notion', 'grain']);
     expect(getSkinDefinition('focus')).toMatchObject({
       label: 'Focus Indigo',
       defaultTheme: 'dark',
@@ -224,6 +224,11 @@ describe('Focus Study UI skins', () => {
       label: 'Notion',
       defaultTheme: 'light',
       themes: { dark: 'Notion Ink', light: 'Notion Paper' },
+    });
+    expect(getSkinDefinition('grain')).toMatchObject({
+      label: 'Grain',
+      defaultTheme: 'light',
+      themes: { dark: 'Grain Night', light: 'Grain Mint' },
     });
   });
 
@@ -240,12 +245,17 @@ describe('Focus Study UI skins', () => {
     expect(getSkin()).toBe('notion');
     expect(getTheme()).toBe('light');
 
+    setSkin('grain');
+    expect(getSkin()).toBe('grain');
+    expect(getTheme()).toBe('light');
+
     setTheme('dark');
     expect(getTheme()).toBe('dark');
   });
 
   it('treats unknown skin values as the default skin', () => {
     expect(isSkinId('notion')).toBe(true);
+    expect(isSkinId('grain')).toBe(true);
     expect(isSkinId('other')).toBe(false);
 
     const customRoot = document.createElement('div');

@@ -775,7 +775,7 @@
   white-space: nowrap;
 }
 
-@media (max-width: 840px) {
+@media (max-width: 960px) {
   .fs-topbar {
     flex-wrap: wrap;
     gap: var(--fs-space-4);

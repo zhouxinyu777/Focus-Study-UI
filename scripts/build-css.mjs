@@ -57,6 +57,15 @@ const notionDarkOverrides = declarations(
     /:root\[data-fs-skin='notion'\]\[data-theme='dark'\]\s*\{([\s\S]*?)\n\}/,
   ),
 );
+const grainLightOverrides = declarations(
+  blockOf(tokensSource, /:root\[data-fs-skin='grain'\]\s*\{([\s\S]*?)\n\}/),
+);
+const grainDarkOverrides = declarations(
+  blockOf(
+    tokensSource,
+    /:root\[data-fs-skin='grain'\]\[data-theme='dark'\]\s*\{([\s\S]*?)\n\}/,
+  ),
+);
 
 function resolved(overrides = {}) {
   return { ...baseTokens, ...overrides };
@@ -96,10 +105,38 @@ const notionSourcePalette = {
   tileViolet: '#a361ff',
 };
 
+// Transcribed from the supplied "Grain — mint lit workspaces" design reference. The
+// accessible action/feedback shades in CSS are derived from these source colors where needed.
+const grainSourcePalette = {
+  actionGreen: '#009959',
+  actionGreenBright: '#00b96c',
+  mintInsetLight: '#ddfbef',
+  mintInsetShade: '#f2f9f6',
+  iceEdge: '#c9e2f5',
+  black: '#000000',
+  numeralInk: '#0a0a0a',
+  controlInk: '#141414',
+  graphite: '#313232',
+  supportGraphite: '#545454',
+  detailGray: '#707070',
+  quietGray: '#949494',
+  neutralOutline: '#c9c9c9',
+  softActionGray: '#e6e6e6',
+  softHairline: '#f0f0f0',
+  nearWhite: '#fafafa',
+  white: '#ffffff',
+  planPaper: '#f7fcf9',
+  audienceHighlighter: '#99ffd5',
+  comparisonHighlighter: '#b3ffdf',
+  offerCharcoal: '#272727',
+  planNameGray: '#444444',
+  planGroupGray: '#6b6b6b',
+};
+
 const tokenJson = {
   name: 'Focus Study UI',
   description:
-    'A study desk design system with two color skins. Focus Indigo is dark-first with a light mode; Notion Paper is light-first with a dark Notion Ink mode. Shared type, spacing, radii and motion stay constant across skins.',
+    'A study desk design system with three color skins. Focus Indigo is dark-first with a light mode; Notion is light-first with Notion Ink; Grain is light-first with Grain Night. Shared type, spacing, radii and motion stay constant across skins.',
   version: packageJson.version,
   prefix: 'fs',
   source: 'src/styles/tokens.css',
@@ -130,6 +167,18 @@ const tokenJson = {
         light: { label: 'Notion Paper', tokens: resolved(notionLightOverrides) },
       },
     },
+    grain: {
+      label: 'Grain',
+      description:
+        'A mint-lit color skin extracted from the Grain design reference: milk-white and graphite grounds, action green, mint and ice-blue washes.',
+      defaultTheme: 'light',
+      sourceDocument: 'Grain — mint lit workspaces',
+      sourcePalette: grainSourcePalette,
+      themes: {
+        dark: { label: 'Grain Night', tokens: resolved(grainDarkOverrides) },
+        light: { label: 'Grain Mint', tokens: resolved(grainLightOverrides) },
+      },
+    },
   },
   // Kept for consumers of the original token map. These are Focus Indigo's dark base and
   // light overrides; use `skins` for complete resolved maps of every skin/theme pair.
@@ -144,5 +193,5 @@ writeFileSync(join(root, 'tokens.json'), tokenText, 'utf8');
 writeFileSync(join(dist, 'tokens.json'), tokenText, 'utf8');
 
 console.log(
-  `[focus-study-ui] CSS bundle: ${layeredFiles.join(', ')} -> dist/focus-study-ui.css (${standalone.length} chars); tokens.json (${Object.keys(baseTokens).length} base tokens; ${Object.keys(notionLightOverrides).length} notion light overrides; ${Object.keys(notionDarkOverrides).length} notion dark overrides)`,
+  `[focus-study-ui] CSS bundle: ${layeredFiles.join(', ')} -> dist/focus-study-ui.css (${standalone.length} chars); tokens.json (${Object.keys(baseTokens).length} base tokens; ${Object.keys(notionLightOverrides).length}/${Object.keys(notionDarkOverrides).length} notion overrides; ${Object.keys(grainLightOverrides).length}/${Object.keys(grainDarkOverrides).length} grain overrides)`,
 );

@@ -1,4 +1,4 @@
-export const SKIN_IDS = ['focus', 'notion'] as const;
+export const SKIN_IDS = ['focus', 'notion', 'grain'] as const;
 export type SkinId = (typeof SKIN_IDS)[number];
 
 export const APPEARANCE_THEMES = ['dark', 'light'] as const;
@@ -31,10 +31,18 @@ export const SKINS: readonly SkinDefinition[] = [
     defaultTheme: 'light',
     themes: { dark: 'Notion Ink', light: 'Notion Paper' },
   },
+  {
+    id: 'grain',
+    label: 'Grain',
+    description:
+      'A mint-lit color skin extracted from the Grain design reference: milk-white and graphite grounds, action green, mint and cool ice-blue washes.',
+    defaultTheme: 'light',
+    themes: { dark: 'Grain Night', light: 'Grain Mint' },
+  },
 ];
 
 export function isSkinId(value: string | null | undefined): value is SkinId {
-  return value === 'focus' || value === 'notion';
+  return value === 'focus' || value === 'notion' || value === 'grain';
 }
 
 export function getSkinDefinition(skin: SkinId): SkinDefinition {
