@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from 'react';
-import { cx } from './utils';
+import { cx } from './utils.js';
 
 export type StatusTone = 'neutral' | 'info' | 'success' | 'danger' | 'warning';
 

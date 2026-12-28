@@ -1,4 +1,5 @@
-import { cx } from './utils';
+import type { CSSProperties } from 'react';
+import { cx } from './utils.js';
 
 export type ProgressTone = 'accent' | 'success' | 'danger';
 
@@ -39,7 +40,10 @@ export function Progress({
         {showValue ? <span className="fs-progress__value">{percent}%</span> : null}
       </div>
       <div className="fs-progress__track" aria-hidden="true">
-        <div className="fs-progress__fill" style={{ width: `${percent}%` }} />
+        <div
+          className="fs-progress__fill"
+          style={{ '--fs-progress-value': `${percent}%` } as CSSProperties}
+        />
       </div>
     </div>
   );

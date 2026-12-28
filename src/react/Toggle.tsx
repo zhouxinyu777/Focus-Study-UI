@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { cx } from './utils';
+import { cx } from './utils.js';
 
 export interface ToggleProps {
   label: string;
@@ -19,15 +19,16 @@ export function Toggle({
   className,
 }: ToggleProps) {
   const generatedId = useId();
+  const switchId = `${generatedId}-switch`;
   const labelId = `${generatedId}-label`;
   const hintId = hint ? `${generatedId}-hint` : undefined;
 
   return (
     <div className={cx('fs-switch-field', className)}>
       <div className="fs-switch-field__copy">
-        <span id={labelId} className="fs-switch-field__label">
+        <label htmlFor={switchId} id={labelId} className="fs-switch-field__label">
           {label}
-        </span>
+        </label>
         {hint ? (
           <span id={hintId} className="fs-switch-field__hint">
             {hint}
@@ -35,6 +36,7 @@ export function Toggle({
         ) : null}
       </div>
       <button
+        id={switchId}
         type="button"
         role="switch"
         className="fs-switch"

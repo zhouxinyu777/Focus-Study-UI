@@ -1,7 +1,7 @@
-import { useEffect, useId, useRef } from 'react';
-import type { ReactNode, SyntheticEvent } from 'react';
-import { IconButton } from './IconButton';
-import { cx } from './utils';
+import { forwardRef, useCallback, useEffect, useId, useRef } from 'react';
+import type { MouseEvent, ReactNode, SyntheticEvent } from 'react';
+import { IconButton } from './IconButton.js';
+import { cx } from './utils.js';
 
 export interface DialogProps {
   open: boolean;
@@ -14,19 +14,31 @@ export interface DialogProps {
   className?: string;
 }
 
-export function Dialog({
-  open,
-  onOpenChange,
-  title,
-  lead,
-  children,
-  actions,
-  dismissible = true,
-  className,
-}: DialogProps) {
+export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog(
+  {
+    open,
+    onOpenChange,
+    title,
+    lead,
+    children,
+    actions,
+    dismissible = true,
+    className,
+  },
+  forwardedRef,
+) {
   const ref = useRef<HTMLDialogElement>(null);
+  const setRef = useCallback(
+    (node: HTMLDialogElement | null) => {
+      ref.current = node;
+      if (typeof forwardedRef === 'function') forwardedRef(node);
+      else if (forwardedRef) forwardedRef.current = node;
+    },
+    [forwardedRef],
+  );
   const generatedId = useId();
   const titleId = `${generatedId}-title`;
+  const leadId = lead ? `${generatedId}-lead` : undefined;
 
   useEffect(() => {
     const dialog = ref.current;
@@ -52,16 +64,20 @@ export function Dialog({
     if (dismissible) onOpenChange(false);
   }
 
+  function handleBackdropClick(event: MouseEvent<HTMLDialogElement>) {
+    if (dismissible && event.target === event.currentTarget) onOpenChange(false);
+  }
+
   return (
     <dialog
-      ref={ref}
+      ref={setRef}
       className={cx('fs-dialog', className)}
-      role="dialog"
-      aria-modal="true"
       aria-labelledby={titleId}
+      aria-describedby={leadId}
       onCancel={handleCancel}
+      onClick={handleBackdropClick}
       onClose={() => {
-        if (open) onOpenChange(false);
+        if (open && dismissible) onOpenChange(false);
       }}
     >
       <div className="fs-dialog__body">
@@ -70,7 +86,11 @@ export function Dialog({
             <h2 id={titleId} className="fs-dialog__title">
               {title}
             </h2>
-            {lead ? <p className="fs-dialog__lead">{lead}</p> : null}
+            {lead ? (
+              <p id={leadId} className="fs-dialog__lead">
+                {lead}
+              </p>
+            ) : null}
           </div>
           {dismissible ? (
             <IconButton label="Close dialog" onClick={() => onOpenChange(false)}>
@@ -83,4 +103,6 @@ export function Dialog({
       </div>
     </dialog>
   );
-}
+});
+
+Dialog.displayName = 'Dialog';

@@ -106,6 +106,20 @@
   color: var(--fs-text);
 }
 
+.fs-btn--icon.fs-btn--sm {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: var(--fs-radius-sm);
+}
+
+.fs-btn--icon.fs-btn--lg {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: var(--fs-radius-lg);
+}
+
 .fs-btn--icon:hover:not(:disabled) {
   border-color: var(--fs-line-indigo);
   background: var(--fs-ghost-hover);
@@ -368,6 +382,7 @@
   font-size: var(--fs-font-size-base);
   font-weight: var(--fs-weight-medium);
   line-height: var(--fs-leading-snug);
+  cursor: pointer;
 }
 
 .fs-switch-field__hint {
@@ -546,6 +561,7 @@
   background: var(--fs-track-bg);
 }
 
+/* --fs-progress-value is the public hook for CSS-only usage; React sets it inline. */
 .fs-progress__fill {
   width: var(--fs-progress-value, 0%);
   height: 100%;

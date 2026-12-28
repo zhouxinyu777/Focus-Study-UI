@@ -4,7 +4,15 @@
    Second skin: Notion (root-level opt-in via data-fs-skin="notion").
    Third skin: Grain (root-level opt-in via data-fs-skin="grain").
    Fourth skin: XDF (root-level opt-in via data-fs-skin="xdf").
-   Shared type, spacing, radii and motion stay constant across skins. */
+   Shared type, spacing, radii and motion stay constant across skins.
+
+   Cascade order is intentional and load-bearing:
+   1. :root defines the Focus Indigo dark base and shared scale tokens.
+   2. Focus light overrides come next. The data-fs-theme="light" wrapper selectors are
+      gated to Focus or an unskinned root so they cannot leak into Notion/Grain/XDF.
+   3. Each opt-in skin's light/default block is followed immediately by its
+      [data-theme='dark'] override, so the more specific dark rule wins for that skin.
+   Keep this order when editing; scripts/build-css.mjs extracts these blocks by selector. */
 :root {
   color-scheme: dark;
 
@@ -127,9 +135,10 @@
   --fs-hero-dot-glow: 0 0 12px var(--fs-accent-2);
 }
 
-/* Skin: Focus Indigo — light (Indigo Day) */
+/* Skin: Focus Indigo — light (Indigo Day). Wrapper scope only applies on Focus / unskinned roots. */
 :root[data-theme='light'],
-[data-fs-theme='light'] {
+:root:not([data-fs-skin]) [data-fs-theme='light'],
+:root[data-fs-skin='focus'] [data-fs-theme='light'] {
   color-scheme: light;
 
   --fs-bg: #faf9ff;
@@ -611,7 +620,9 @@
 }
 
 
-/* Focus Study UI — base layer. Import this once with the tokens. */
+/* Focus Study UI — base layer. Import this once with the tokens.
+   These are intentional application-level resets: components rely on border-box sizing,
+   inherited control typography and the shared :focus-visible outline. */
 *,
 *::before,
 *::after {
@@ -633,10 +644,6 @@ body {
   line-height: var(--fs-leading-normal);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-#root {
-  min-height: 100vh;
 }
 
 h1,
@@ -917,6 +924,20 @@ svg {
   color: var(--fs-text);
 }
 
+.fs-btn--icon.fs-btn--sm {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: var(--fs-radius-sm);
+}
+
+.fs-btn--icon.fs-btn--lg {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: var(--fs-radius-lg);
+}
+
 .fs-btn--icon:hover:not(:disabled) {
   border-color: var(--fs-line-indigo);
   background: var(--fs-ghost-hover);
@@ -1179,6 +1200,7 @@ svg {
   font-size: var(--fs-font-size-base);
   font-weight: var(--fs-weight-medium);
   line-height: var(--fs-leading-snug);
+  cursor: pointer;
 }
 
 .fs-switch-field__hint {
@@ -1357,6 +1379,7 @@ svg {
   background: var(--fs-track-bg);
 }
 
+/* --fs-progress-value is the public hook for CSS-only usage; React sets it inline. */
 .fs-progress__fill {
   width: var(--fs-progress-value, 0%);
   height: 100%;

@@ -1,4 +1,8 @@
 /* Demo-only composition. The reusable classes live in src/styles/**; these rules only lay out the showcase. */
+#root {
+  min-height: 100vh;
+}
+
 .fs-app {
   padding-bottom: 0;
 }
@@ -199,6 +203,17 @@
 
 .demo-link:hover {
   color: var(--fs-accent-4);
+}
+
+.demo-link-group {
+  color: var(--fs-muted);
+  font-size: var(--fs-font-size-sm);
+}
+
+.demo-copy-status {
+  margin: 0;
+  color: var(--fs-muted);
+  font-size: var(--fs-font-size-sm);
 }
 
 /* Patterns */

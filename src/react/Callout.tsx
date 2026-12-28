@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
-import { cx } from './utils';
+import { cx } from './utils.js';
 
 export type CalloutTone = 'neutral' | 'info' | 'success' | 'danger' | 'warning';
 
