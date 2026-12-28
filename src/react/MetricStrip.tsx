@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cx } from './utils';
+import { cx } from './utils.js';
 
 export interface MetricItem {
   label: string;

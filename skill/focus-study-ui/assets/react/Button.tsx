@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import type { ButtonHTMLAttributes } from 'react';
-import { cx } from './utils';
+import { cx } from './utils.js';
 
 export type ButtonVariant = 'primary' | 'muted' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -31,6 +31,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   return (
     <button
       ref={ref}
+      {...rest}
       type={type}
       className={cx(
         'fs-btn',
@@ -42,7 +43,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       )}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      {...rest}
     >
       {loading ? <span className="fs-spinner" aria-hidden="true" /> : null}
       {children != null ? <span className="fs-btn__content">{children}</span> : null}

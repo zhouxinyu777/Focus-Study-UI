@@ -53,7 +53,18 @@ document.documentElement.dataset.theme = 'light';
 With the typed React helpers:
 
 ```ts
-import { SKINS, setAppearance, setSkin, setTheme } from 'focus-study-ui';
+import {
+  APPEARANCE_THEMES,
+  DEFAULT_SKIN,
+  SKIN_IDS,
+  SKINS,
+  getSkin,
+  getTheme,
+  isSkinId,
+  setAppearance,
+  setSkin,
+  setTheme,
+} from 'focus-study-ui';
 
 setAppearance('grain', 'light'); // Grain Mint
 setAppearance('grain', 'dark');  // Grain Night
@@ -65,13 +76,21 @@ setSkin('grain');                 // skin only
 setTheme('dark');                 // theme only
 ```
 
+`setAppearance(skin, theme)` is the recommended pair-setter for complete appearances. `setSkin`
+changes only the skin and leaves any explicit theme in place; `setTheme` changes only the theme.
 `SKINS` exposes `id`, `label`, `description`, `defaultTheme` and the light/dark theme names for
-building a switcher. `getSkin()`, `getTheme()` and `getSkinDefinition()` read the current
-appearance. The demo's top-bar segmented control and its Skins section both use these helpers.
+building a switcher; `SKIN_IDS`, `APPEARANCE_THEMES`, `DEFAULT_SKIN`, `isSkinId` and
+`getSkinDefinition()` expose the same metadata for validation and lookup. `getSkin()` and
+`getTheme()` read the current appearance. The getters are SSR-safe and return the default Focus
+Indigo appearance when there is no DOM; `setSkin`, `setTheme` and `setAppearance` throw a clear
+error if called without a document root. The demo's top-bar segmented control and its Skins
+section both use these helpers.
 
 **Scope:** set `data-fs-skin` on the document root. `data-theme` is also root-level for all skins.
-`data-fs-theme="light"` remains available for scoping a light section inside the default Focus
-skin; for Notion, Grain and XDF, use the root `data-theme` attribute.
+`data-fs-theme="light"` is gated to the Focus skin: it scopes a light section only when the root
+is `data-fs-skin="focus"` or has no `data-fs-skin`. Under Notion, Grain and XDF roots it is
+ignored, so Focus tokens cannot leak; use the root `data-theme` attribute or the active skin's
+tokens there.
 
 If no `data-theme` is set, the skin's signature theme applies: Focus Indigo is dark; Notion,
 Grain and XDF are light. Grain Mint is the default Grain mode and Grain Night is the dark
@@ -313,7 +332,7 @@ for small text on white.
 
 ## Do / don't for skins
 
-- **Do** switch with `setAppearance` or the two root attributes; keep the CSS import once.
+- **Do** switch with `setAppearance` (pair-setter) or the two root attributes; keep the CSS import once. Use `setSkin`/`setTheme` only when changing one attribute deliberately.
 - **Do** set `data-theme` for the mode; `data-fs-skin` is not a theme.
 - **Don't** copy Notion's, Grain's or XDF's layout, typography, illustrations or page recipes into
   Focus Study UI as part of these skins; the contract is color and surface only.

@@ -48,7 +48,7 @@ Run `pnpm dev` for the interactive version and switch skins from the top bar.
 | **Skin palette** | [`docs/skins.md`](docs/skins.md): the Focus Indigo / Notion / Grain / XDF skin system, all extracted source palettes and accessible mappings |
 | **Tokens** | [`src/styles/tokens.css`](src/styles/tokens.css) and generated [`tokens.json`](tokens.json); four skins, eight resolved color modes and the legacy Focus map |
 | **CSS kit** | `dist/focus-study-ui.css`: tokens + reset/base + primitives + optional signature patterns, with no framework required |
-| **React** | Typed primitives exported from `focus-study-ui`: `Brand`, `Button`, `IconButton`, `Card`, `TextField`, `Toggle`, `SegmentedControl`, `StatusPill`, `Progress`, `MetricStrip`, `Callout`, `EmptyState`, `Dialog` plus skin helpers `SKINS`, `setAppearance`, `setSkin`, `setTheme`, `getSkin`, `getTheme` |
+| **React** | Typed components exported from `focus-study-ui`: `Brand`, `BrandMark`, `Button`, `IconButton`, `Card`, `TextField`, `Toggle`, `SegmentedControl`, `StatusPill`, `Progress`, `MetricStrip`, `Callout`, `EmptyState`, `Dialog` plus skin helpers `SKINS`, `SKIN_IDS`, `APPEARANCE_THEMES`, `DEFAULT_SKIN`, `isSkinId`, `setAppearance`, `setSkin`, `setTheme`, `getSkin`, `getTheme`, `getSkinDefinition` |
 | **Showcase** | Interactive skin + theme reference page with every primitive and study pattern |
 | **Skill** | [`skill/focus-study-ui/`](skill/focus-study-ui/): self-contained agent instructions, reference spec, CSS, tokens and React source |
 
@@ -109,8 +109,13 @@ Copy `dist/focus-study-ui.css` into the project or reference it from `node_modul
 <button class="fs-btn fs-btn--primary">Start a session</button>
 ```
 
-Use the `fs-` classes from [`spec.md`](spec.md). For partial adoption, import
-`focus-study-ui/tokens.css` and `focus-study-ui/components.css` instead of the full bundle.
+Use the `fs-` classes from [`spec.md`](spec.md). For partial adoption, import the three layers
+in order: `focus-study-ui/tokens.css`, `focus-study-ui/base.css` and
+`focus-study-ui/components.css` (add `focus-study-ui/signature.css` for the optional study
+patterns). `focus-study-ui/index.css` is a single layered entry that `@import`s all four.
+`base.css` carries the intentional application-level resets (`box-sizing`, `font: inherit`,
+focus-visible outlines, reduced motion, link/button/heading resets) and the `.fs-*` layout and
+utility classes; it does not set `#root` sizing, so the host app owns its mount container.
 
 ### Skins, themes and rebranding
 
@@ -145,11 +150,18 @@ Or set the root attributes directly:
 
 `data-theme` controls dark/light for every skin. If it is omitted, the skin's signature theme
 applies: Focus Indigo is dark; Notion, Grain and XDF are light. `data-fs-theme="light"` on a
-wrapper remains available for scoping a light section inside Focus Indigo; for Notion, Grain and
-XDF, set `data-theme` on the root.
+wrapper is only honored on the Focus skin (or a root without `data-fs-skin`), for scoping a
+light section inside Focus Indigo; it is ignored under Notion, Grain and XDF roots, where light
+sections should use `data-theme` and the other skin tokens. For Notion, Grain and XDF, set
+`data-theme` on the root.
 
-The exported `SKINS`, `SKIN_IDS`, `setSkin`, `setTheme`, `getSkin`, `getTheme` and
-`getSkinDefinition` helpers support building your own switcher. See
+The exported `SKINS`, `SKIN_IDS`, `APPEARANCE_THEMES`, `DEFAULT_SKIN`, `isSkinId`, `setSkin`,
+`setTheme`, `setAppearance`, `getSkin`, `getTheme` and `getSkinDefinition` helpers support
+building your own switcher. `setAppearance(skin, theme)` is the pair-setter for complete
+appearances; `setSkin` changes only the skin (leaving any explicit theme in place) and
+`setTheme` changes only the theme. The getters are SSR-safe and fall back to the default Focus
+Indigo appearance when no DOM root exists; setters throw a clear error if called without a DOM.
+See
 [`docs/skins.md`](docs/skins.md) for the Notion, Grain and XDF source palettes, accessible
 derivations and complete token mappings.
 
@@ -294,7 +306,7 @@ setting**. The skill reads that setting and applies the matching token contract.
 ```bash
 pnpm install
 pnpm dev          # showcase at Vite's local URL
-pnpm test         # React primitive tests (Vitest + Testing Library)
+pnpm test         # React primitive, token/skin and generated-asset drift tests (Vitest)
 pnpm typecheck    # TypeScript check for components, demo and configs
 pnpm build        # library + CSS + tokens.json + site + skill sync
 pnpm preview      # serve the built showcase from site/
@@ -311,8 +323,8 @@ Build artifacts:
 ## Status and scope
 
 Version **0.4.0** ships a four-skin color system: 4 skins, 8 resolved color modes, 101 base
-tokens, 13 React primitives, CSS primitives, signature study patterns, a showcase and a portable
-skill. The package is intentionally private and unlicensed until the owner chooses publishing
+tokens, 14 React component exports (13 primitives plus `BrandMark`), CSS primitives, signature
+study patterns, a showcase and a portable skill. The package is intentionally private and unlicensed until the owner chooses publishing
 terms.
 
 ## Personal-use declaration

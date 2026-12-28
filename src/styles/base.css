@@ -1,4 +1,6 @@
-/* Focus Study UI — base layer. Import this once with the tokens. */
+/* Focus Study UI — base layer. Import this once with the tokens.
+   These are intentional application-level resets: components rely on border-box sizing,
+   inherited control typography and the shared :focus-visible outline. */
 *,
 *::before,
 *::after {
@@ -20,10 +22,6 @@ body {
   line-height: var(--fs-leading-normal);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-#root {
-  min-height: 100vh;
 }
 
 h1,

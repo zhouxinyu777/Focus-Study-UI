@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cx } from './utils';
+import { cx } from './utils.js';
 
 const defaultMark = (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">

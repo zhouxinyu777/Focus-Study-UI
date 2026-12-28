@@ -72,8 +72,11 @@ Tokens use the `--fs-` prefix and are defined in `src/styles/tokens.css` (built 
   `data-theme="dark"` selects Grain Night.
 - XDF is opt-in on the root with `data-fs-skin="xdf"`. Its default is XDF Green;
   `data-theme="dark"` selects XDF Night.
-- `data-fs-theme="light"` on a wrapper remains available for scoping light sections in the
-  default Focus Indigo skin. For Notion, Grain and XDF, set `data-theme` on the root.
+- `data-fs-theme="light"` on a wrapper is gated to the Focus skin only: it matches when the root
+  has `data-fs-skin="focus"` or omits `data-fs-skin`. Under Notion, Grain and XDF roots the
+  wrapper selector does not match, so Focus Indigo tokens never leak into those skins. For
+  Notion, Grain and XDF, set `data-theme` on the root or scope a section with the active skin's
+  tokens.
 - Consumers should override semantic tokens after import rather than rewriting component CSS.
 - Component CSS must not introduce a new palette outside token definitions.
 
@@ -236,15 +239,24 @@ Notion, Grain and XDF skins can use their own action fills, shadows and glows in
 
 `base.css` provides:
 
-- A small reset and system font setup.
-- The page stage using `--fs-body-bg` (radial indigo atmosphere over the background).
+- A small intentional application-level reset: `box-sizing: border-box`, `font: inherit` on
+  form controls, and base link/button/heading/paragraph resets that the primitives rely on.
+- System font setup and the page stage using `--fs-body-bg` (radial indigo atmosphere over the
+  background).
 - `.fs-app` as a portable app-stage wrapper.
 - `.fs-container`, `.fs-stack`, `.fs-row`, `.fs-grid`, `.fs-grid--2/3/4`.
 - `.fs-sr-only`, `.fs-mono`, `.fs-muted`, `.fs-eyebrow`, `.fs-lead`, `.fs-display`.
 - Focus-visible outlines and reduced-motion handling.
 
-Import the full kit with `focus-study-ui/styles.css`; import `tokens.css` plus selected
-component files if the host project has its own reset.
+`base.css` intentionally does not size the host mount node (`#root`); the demo keeps its own
+`#root { min-height: 100vh }` rule in `demo/demo.css`.
+
+Import the full kit with `focus-study-ui/styles.css` (or use `focus-study-ui/index.css`, which
+layers all four files through `@import`). For partial adoption import, in order,
+`focus-study-ui/tokens.css`, `focus-study-ui/base.css` and `focus-study-ui/components.css`,
+plus `focus-study-ui/signature.css` when the optional study patterns are wanted. `tokens.css` +
+`base.css` + `components.css` is the minimum working subset because `components.css` depends on
+the base resets and focus-visible rules.
 
 ---
 
@@ -266,9 +278,13 @@ Variants: `primary`, `muted`, `ghost`, `danger`. Sizes: `sm`, `md`, `lg`. Modifi
 - Ghost is glassy with a hairline border.
 - Danger uses the soft rose fill with danger text.
 - Hover lifts only by 1px; disabled removes motion and opacity.
-- Icon-only buttons must carry an accessible name.
+- Icon-only buttons must carry an accessible name and honor the same `sm` (30px), `md`
+  (38px, default) and `lg` (46px) sizes through `.fs-btn--icon.fs-btn--sm` /
+  `.fs-btn--icon.fs-btn--lg`.
 
 React: `<Button variant="ghost">…</Button>`, `<IconButton label="Close">…</IconButton>`.
+`Button` and `IconButton` compute `disabled`, `aria-busy`, `aria-label` and class names after
+spreading `...rest`, so loading and accessibility state cannot be overridden by callers.
 
 ### Card — `.fs-card`
 
@@ -277,7 +293,10 @@ gradient with glow; Notion uses `#f9f9f8` paper panels with four-layer paper ele
 or ink gradient panels (Ink); Grain uses white panels with quiet tile lift and contact shadow
 (Mint) or ink panels (Night); XDF uses white panels with green-tinted lift (Green) or pine
 gradient panels (Night). Modifiers: `soft`, `flat`, `interactive`. The interactive modifier
-adds a 2px lift on hover.
+adds a 2px lift on hover and is visual only — it does not add keyboard focusability, button
+semantics or click handling. For clickable cards render `Card` (or the underlying markup) with
+`as="a"` / `as="button"` and pass the appropriate `href` / `type`, or wrap the card content in
+a real link/button; never attach click handlers to a non-interactive `<div>`/`<article>`.
 
 Use `.fs-card__head`, `.fs-card__title`, `.fs-card__meta` and `.fs-card__lead` for the standard
 header rhythm.
@@ -292,7 +311,9 @@ renders errors in a live alert region.
 
 A 44×26 pill with a 20px thumb. The React `Toggle` uses `role="switch"`, `aria-checked`,
 `aria-labelledby` and an optional description. Labels sit beside the switch as a two-line
-copy block.
+copy block, and the visible label text is a real `<label>` tied to the switch button, so
+clicking the label toggles the control (when not disabled) while the accessible name stays
+the label text only.
 
 ### Segmented control — `.fs-segmented`
 
@@ -308,6 +329,12 @@ review counts and quiet metadata.
 
 Accessible `role="progressbar"` with min/max/now/value-text. The track is a pill; the fill uses
 the skin's accent, with `success` and `danger` tones for result states.
+
+The fill's width is driven by the public CSS custom property `--fs-progress-value` (default
+`0%`): set it inline or in CSS for CSS-only usage, for example
+`<span class="fs-progress__fill" style="--fs-progress-value: 42%"></span>`. The React `Progress`
+clamps its value and sets that custom property (not an inline `width`), so host overrides of
+`--fs-progress-value` and the component share one styling hook.
 
 ### Metric strip — `.fs-metrics`
 
@@ -326,9 +353,14 @@ Dashed-border quiet panel with an optional icon, title and one short supporting 
 ### Dialog — `.fs-dialog`
 
 Uses the native `<dialog>` element. The React `Dialog` opens with `showModal()` and falls back
-to the `open` attribute in environments without modal support. It has `aria-modal`,
-`aria-labelledby`, Escape handling, a close button and an actions row. Backdrop styling and
-the floating shadow come from tokens.
+to the `open` attribute in environments without modal support. Native modal semantics supply
+the dialog role and modality, so no redundant `role="dialog"` or `aria-modal="true"` is added;
+the element keeps `aria-labelledby` for its title, links `lead` through `aria-describedby`
+when present, and forwards a ref to the underlying `HTMLDialogElement`. Escape, a click on the
+dialog element itself (the backdrop) and the close button only dismiss when `dismissible`
+(default `true`); `dismissible={false}` blocks all three and hides the close button. A native
+`close` event (including Escape) keeps controlled `open` state in sync. A close button and an
+actions row complete the layout. Backdrop styling and the floating shadow come from tokens.
 
 ### Top bar and brand — `.fs-topbar`, `.fs-toolbar`, `.fs-brand`
 
@@ -426,17 +458,31 @@ A fifth skin is a new block that supplies the same semantic color contract:
 ```
 
 Keep the `--fs-on-accent` contrast and re-check status soft/line tokens when changing hues.
-For a scoped light section in the default Focus Indigo skin, `data-fs-theme="light"` still
-works; Notion, Grain and XDF use the root `data-theme` attribute.
+For a scoped light section on the Focus skin (or a root without `data-fs-skin`),
+`data-fs-theme="light"` still works; it is gated to Focus and ignored under Notion, Grain and
+XDF, which use the root `data-theme` attribute and their own skin tokens. Skin helpers are
+SSR-safe for reads (`getSkin`, `getTheme`, `getSkinDefinition`, `isSkinId` fall back to the
+default Focus appearance without a DOM); `setSkin`, `setTheme` and `setAppearance` throw a
+clear error if called without a document root. `setSkin` is skin-only; use `setAppearance` when
+a skin and its preferred theme should change together.
+
+`tokens.css` is ordered intentionally: `:root` defaults, then the Focus light block, then the
+Notion/Grain/XDF blocks, with each skin's `data-theme='dark'` block after its light base so
+dark overrides win. Do not reorder these blocks without re-running the token tests and
+`scripts/build-css.mjs`.
 
 ---
 
 ## 8. Verification
 
-- `pnpm test` covers the React primitives and skin helpers with Vitest and Testing Library.
+- `pnpm test` covers the React primitives, Dialog/Toggle/Progress/TextField/Button behaviors,
+  skin helpers and token/skin/asset drift checks with Vitest and Testing Library.
 - `pnpm typecheck` covers the React surface, the demo and configs.
-- `pnpm build` emits the typed React library, a standalone CSS bundle and `tokens.json`, then
-  builds the showcase into `site/`.
+- `pnpm build` emits the typed NodeNext-compatible React library, a standalone CSS bundle and
+  `tokens.json`, then builds the showcase into `site/` and syncs the skill assets.
+- `node scripts/build-css.mjs --check` and `node scripts/sync-skill.mjs --check` verify that
+  `tokens.json` and `skill/focus-study-ui/` match their sources without modifying files; CI
+  runs `git diff --exit-code` after the build.
 - The showcase is the visual reference for all four skins, all eight color modes, desktop/mobile
   layouts and interactive states.
 

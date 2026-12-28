@@ -50,42 +50,70 @@ export const SKINS: readonly SkinDefinition[] = [
 ];
 
 export function isSkinId(value: string | null | undefined): value is SkinId {
-  return value === 'focus' || value === 'notion' || value === 'grain' || value === 'xdf';
+  return typeof value === 'string' && (SKIN_IDS as readonly string[]).includes(value);
 }
 
 export function getSkinDefinition(skin: SkinId): SkinDefinition {
   return SKINS.find((item) => item.id === skin) ?? SKINS[0];
 }
 
-/** Read the active skin from an element (the document root by default). */
-export function getSkin(root: HTMLElement = document.documentElement): SkinId {
-  const value = root.dataset.fsSkin;
+function defaultRoot(): HTMLElement | null {
+  if (typeof document === 'undefined') return null;
+  return document.documentElement ?? null;
+}
+
+/** Resolve the element to read from, returning `null` when no DOM is available (e.g. SSR). */
+function resolveRoot(root?: HTMLElement | null): HTMLElement | null {
+  return root ?? defaultRoot();
+}
+
+function requireRoot(root: HTMLElement | null | undefined, operation: string): HTMLElement {
+  const element = resolveRoot(root);
+  if (!element) {
+    throw new Error(
+      `[focus-study-ui] ${operation} requires a DOM root element; call it in the browser or pass one explicitly.`,
+    );
+  }
+  return element;
+}
+
+/** Read the active skin from an element (the document root by default). SSR-safe: returns the default skin without a DOM. */
+export function getSkin(root?: HTMLElement | null): SkinId {
+  const value = resolveRoot(root)?.dataset.fsSkin;
   return isSkinId(value) ? value : DEFAULT_SKIN;
 }
 
-/** Read the active theme; falls back to the skin's signature theme when no theme is set. */
-export function getTheme(root: HTMLElement = document.documentElement): AppearanceTheme {
-  const value = root.dataset.theme;
+/**
+ * Read the active theme; falls back to the skin's signature theme when no theme is set.
+ * SSR-safe: returns the default skin's signature theme without a DOM.
+ */
+export function getTheme(root?: HTMLElement | null): AppearanceTheme {
+  const element = resolveRoot(root);
+  const value = element?.dataset.theme;
   if (value === 'dark' || value === 'light') return value;
-  return getSkinDefinition(getSkin(root)).defaultTheme;
+  return getSkinDefinition(getSkin(element)).defaultTheme;
 }
 
-/** Set only the skin attribute. Pair with `setTheme` when you want a specific skin/theme pair. */
-export function setSkin(skin: SkinId, root: HTMLElement = document.documentElement): void {
-  root.dataset.fsSkin = skin;
+/**
+ * Set only the skin attribute; the current theme attribute is left untouched.
+ * Pair with `setTheme` when you want a specific skin/theme pair, or use `setAppearance`.
+ */
+export function setSkin(skin: SkinId, root?: HTMLElement | null): void {
+  requireRoot(root, 'setSkin').dataset.fsSkin = skin;
 }
 
 /** Set only the theme attribute (`dark` or `light`). */
-export function setTheme(theme: AppearanceTheme, root: HTMLElement = document.documentElement): void {
-  root.dataset.theme = theme;
+export function setTheme(theme: AppearanceTheme, root?: HTMLElement | null): void {
+  requireRoot(root, 'setTheme').dataset.theme = theme;
 }
 
 /** Set a skin and its theme together: the common way to switch a whole app's appearance. */
 export function setAppearance(
   skin: SkinId,
   theme: AppearanceTheme,
-  root: HTMLElement = document.documentElement,
+  root?: HTMLElement | null,
 ): void {
-  setSkin(skin, root);
-  setTheme(theme, root);
+  const element = requireRoot(root, 'setAppearance');
+  setSkin(skin, element);
+  setTheme(theme, element);
 }

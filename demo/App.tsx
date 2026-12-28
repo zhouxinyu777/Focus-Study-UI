@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Brand,
   Button,
@@ -18,6 +18,7 @@ import {
   setAppearance,
 } from '../src/react';
 import type { AppearanceTheme, SkinId } from '../src/react';
+import tokenMapSource from '../tokens.json?raw';
 import { ArrowRightIcon, BookIcon, CheckIcon, LayersIcon, MoonIcon, SparkIcon, SunIcon } from './icons';
 
 type Theme = AppearanceTheme;
@@ -100,15 +101,58 @@ export function App({
   const [choice, setChoice] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [copyStatus, setCopyStatus] = useState('');
+  const copyTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     setAppearance(skin, theme);
   }, [skin, theme]);
 
+  useEffect(
+    () => () => {
+      if (copyTimer.current !== undefined) window.clearTimeout(copyTimer.current);
+    },
+    [],
+  );
+
   function chooseSkin(next: SkinId) {
     if (next === skin) return;
     setSkin(next);
     setTheme(getSkinDefinition(next).defaultTheme);
+  }
+
+  async function copyTokenMap() {
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(tokenMapSource);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+    if (!copied) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = tokenMapSource;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        copied = typeof document.execCommand === 'function' && document.execCommand('copy');
+        textarea.remove();
+      } catch {
+        copied = false;
+      }
+    }
+    setCopyStatus(
+      copied
+        ? 'Token map copied to clipboard.'
+        : 'Could not copy automatically — open tokens.json instead.',
+    );
+    if (copyTimer.current !== undefined) window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopyStatus(''), 4000);
   }
 
   const isCorrect = submitted && choice === correctChoice;
@@ -236,7 +280,7 @@ export function App({
             ariaLabel="Focus Study UI at a glance"
             items={[
               { label: 'Design tokens', value: '100+' },
-              { label: 'Primitives', value: '13' },
+              { label: 'Primitives', value: '14' },
               { label: 'Skins', value: '4' },
               { label: 'Color modes', value: '8' },
             ]}
@@ -280,11 +324,7 @@ export function App({
                   <div className="fs-row demo-skin-meta">
                     <span className="fs-pill fs-pill--neutral">{item.themes.light}</span>
                     <span className="fs-pill fs-pill--neutral">{item.themes.dark}</span>
-                    <Button
-                      variant={item.id !== 'focus' && !active ? 'primary' : 'ghost'}
-                      onClick={() => chooseSkin(item.id)}
-                      disabled={active}
-                    >
+                    <Button variant="ghost" onClick={() => chooseSkin(item.id)} disabled={active}>
                       {active ? 'Current skin' : `Use ${item.label}`}
                     </Button>
                   </div>
@@ -589,11 +629,43 @@ setAppearance('notion', 'light');
 </button>`}</code>
               </pre>
               <div className="fs-row">
-                <Button variant="ghost">
+                <Button variant="ghost" onClick={copyTokenMap}>
                   Copy token map
                 </Button>
-                <span className="demo-link">spec.md · tokens.json · skill/</span>
+                <span className="demo-link-group">
+                  <a
+                    className="demo-link"
+                    href="https://github.com/zhouxinyu777/Focus-Study-UI/blob/main/spec.md"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    spec.md
+                  </a>
+                  {' · '}
+                  <a
+                    className="demo-link"
+                    href="https://github.com/zhouxinyu777/Focus-Study-UI/blob/main/tokens.json"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    tokens.json
+                  </a>
+                  {' · '}
+                  <a
+                    className="demo-link"
+                    href="https://github.com/zhouxinyu777/Focus-Study-UI/tree/main/skill/focus-study-ui"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    skill/
+                  </a>
+                </span>
               </div>
+              {copyStatus ? (
+                <p className="demo-copy-status" role="status">
+                  {copyStatus}
+                </p>
+              ) : null}
             </Card>
             <Card className="demo-principles">
               <div className="fs-card__head">

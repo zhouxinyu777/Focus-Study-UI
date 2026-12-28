@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
-import { cx } from './utils';
+import { cx } from './utils.js';
 
 export interface SegmentedOption<T extends string> {
   value: T;

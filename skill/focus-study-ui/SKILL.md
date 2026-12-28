@@ -17,7 +17,7 @@ Build new screens from **semantic tokens and existing primitives**, not from ad-
 - `assets/tokens.json` — the generated token map for design tools.
 - `assets/focus-study-ui.css` — standalone CSS, including tokens, base, primitives and signature patterns.
 - `assets/react/` — the typed React source for every primitive.
-- `assets/tokens.css` — token-only CSS if the project already has a reset.
+- `assets/tokens.css` — token-only CSS if the project already has a reset. If you use it without `assets/focus-study-ui.css`, also copy the base-layer rules (box-sizing, `font: inherit`, focus-visible outlines, reduced motion and `.fs-*` utilities) from `references/design-system.md`; `tokens.css` alone is not a complete component setup.
 
 The canonical copy of this system lives in the Focus Study UI repository; these assets are synced from it. If the target project already depends on `focus-study-ui`, use the package instead of copying files.
 
@@ -43,7 +43,7 @@ Use this skill when a project wants the Focus Study UI look and feel, or when re
    ```tsx
    import { Button, Card } from 'focus-study-ui';
    ```
-   The real exports are `Brand`, `Button`, `Card`, `TextField`, `Toggle`, `SegmentedControl`, `StatusPill`, `Progress`, `MetricStrip`, `Callout`, `EmptyState`, `Dialog` and `IconButton`. Skin helpers: `SKINS`, `SKIN_IDS`, `setAppearance`, `setSkin`, `setTheme`, `getSkin`, `getTheme`, `getSkinDefinition`.
+   The real component exports are `Brand`, `BrandMark`, `Button`, `Card`, `TextField`, `Toggle`, `SegmentedControl`, `StatusPill`, `Progress`, `MetricStrip`, `Callout`, `EmptyState`, `Dialog` and `IconButton` (14 component exports: 13 primitives plus `BrandMark`). Skin helpers: `SKINS`, `SKIN_IDS`, `APPEARANCE_THEMES`, `DEFAULT_SKIN`, `isSkinId`, `setAppearance`, `setSkin`, `setTheme`, `getSkin`, `getTheme`, `getSkinDefinition`.
 
 If the package is unavailable, copy `assets/react/` into a local `src/focus-study-ui/` folder and copy `assets/focus-study-ui.css` into the app's global stylesheet. Do not copy only the JSX and then invent new colors.
 
@@ -55,7 +55,7 @@ If the package is unavailable, copy `assets/react/` into a local `src/focus-stud
 <button class="fs-btn fs-btn--primary">Start a session</button>
 ```
 
-Use the `fs-` classes from `references/design-system.md`. CSS custom properties may be overridden after import.
+Use the `fs-` classes from `references/design-system.md`. CSS custom properties may be overridden after import. For partial adoption inside a package install, import `tokens.css`, `base.css` and `components.css` (plus optional `signature.css`) in that order, or the layered `index.css`; `base.css` carries the resets, focus-visible rules and layout utilities that `components.css` relies on.
 
 ### Skins and themes
 
@@ -84,7 +84,7 @@ Or the raw root attributes: `<html data-fs-skin="notion" data-theme="light">`.
 
 - `data-fs-skin` selects the skin; it is root-scoped in v0.4.
 - `data-theme` selects dark/light for any skin. If omitted, each skin's signature theme applies (Focus = dark; Notion, Grain and XDF = light).
-- `data-fs-theme="light"` on a wrapper remains a scoped-light option for the default Focus Indigo skin; for Notion, Grain and XDF, set `data-theme` on the root.
+- `data-fs-theme="light"` on a wrapper is gated to the Focus skin (root with `data-fs-skin="focus"` or no `data-fs-skin`); it is ignored under Notion, Grain and XDF roots, which must use `data-theme` on the root and their own skin tokens.
 - Do not duplicate component CSS per skin or theme. Override semantic tokens only when a project needs a brand variation.
 - `references/skins.md` lists the source palettes, mappings and accessible shade derivations for Notion, Grain and XDF.
 
@@ -108,7 +108,10 @@ flash before hydration:
 ```
 
 For a client-only switch, call `setAppearance(skin, theme)` once at startup, then use
-`setSkin` / `setTheme` for later controls. Do not treat the skin as a localStorage-only detail
+`setSkin` / `setTheme` for later controls (`setSkin` changes only the skin and leaves any
+explicit theme in place; `setAppearance` is the pair-setter). The getters are SSR-safe and fall
+back to the default Focus Indigo appearance without a DOM; setters throw a clear error if
+called without a document root. Do not treat the skin as a localStorage-only detail
 that leaves the initial markup on Focus Indigo; the default should match the written app.
 
 ## Hard rules

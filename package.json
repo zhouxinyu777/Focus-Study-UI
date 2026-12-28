@@ -22,7 +22,9 @@
       "import": "./dist/react/index.js"
     },
     "./styles.css": "./dist/focus-study-ui.css",
+    "./index.css": "./dist/styles/index.css",
     "./tokens.css": "./dist/styles/tokens.css",
+    "./base.css": "./dist/styles/base.css",
     "./components.css": "./dist/styles/components.css",
     "./signature.css": "./dist/styles/signature.css",
     "./tokens.json": "./dist/tokens.json",

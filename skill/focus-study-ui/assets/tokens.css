@@ -3,7 +3,15 @@
    Second skin: Notion (root-level opt-in via data-fs-skin="notion").
    Third skin: Grain (root-level opt-in via data-fs-skin="grain").
    Fourth skin: XDF (root-level opt-in via data-fs-skin="xdf").
-   Shared type, spacing, radii and motion stay constant across skins. */
+   Shared type, spacing, radii and motion stay constant across skins.
+
+   Cascade order is intentional and load-bearing:
+   1. :root defines the Focus Indigo dark base and shared scale tokens.
+   2. Focus light overrides come next. The data-fs-theme="light" wrapper selectors are
+      gated to Focus or an unskinned root so they cannot leak into Notion/Grain/XDF.
+   3. Each opt-in skin's light/default block is followed immediately by its
+      [data-theme='dark'] override, so the more specific dark rule wins for that skin.
+   Keep this order when editing; scripts/build-css.mjs extracts these blocks by selector. */
 :root {
   color-scheme: dark;
 
@@ -126,9 +134,10 @@
   --fs-hero-dot-glow: 0 0 12px var(--fs-accent-2);
 }
 
-/* Skin: Focus Indigo — light (Indigo Day) */
+/* Skin: Focus Indigo — light (Indigo Day). Wrapper scope only applies on Focus / unskinned roots. */
 :root[data-theme='light'],
-[data-fs-theme='light'] {
+:root:not([data-fs-skin]) [data-fs-theme='light'],
+:root[data-fs-skin='focus'] [data-fs-theme='light'] {
   color-scheme: light;
 
   --fs-bg: #faf9ff;
